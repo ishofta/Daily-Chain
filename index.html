@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Daily Chain</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #111;
+        color: white;
+        display: flex;
+        justify-content: center;
+        min-height: 100vh;
+      }
+
+      .container {
+        width: 900px;
+        max-width: 95%;
+        padding: 30px;
+      }
+
+      h1 {
+        text-align: center;
+        margin-bottom: 5px;
+      }
+
+      .subtitle {
+        text-align: center;
+        color: #aaa;
+        margin-bottom: 25px;
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+
+      button {
+        background: #333;
+        color: white;
+        border: none;
+        padding: 10px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 15px;
+      }
+
+      button:hover {
+        background: #444;
+      }
+
+      .account {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .score {
+        background: #191919;
+        border-radius: 10px;
+        padding: 12px 18px;
+        font-size: 18px;
+      }
+
+      .target {
+        text-align: center;
+        background: #191919;
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+      }
+
+      .target-word {
+        font-size: 35px;
+        font-weight: bold;
+        color: #6cff8d;
+      }
+
+      .current {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      .current-label {
+        color: #999;
+      }
+
+      .current-word {
+        font-size: 30px;
+        font-weight: bold;
+      }
+
+      .input-area {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 15px;
+      }
+
+      input {
+        flex: 1;
+        padding: 14px;
+        font-size: 18px;
+        border-radius: 8px;
+        border: none;
+        outline: none;
+      }
+
+      .submit {
+        background: #2d7dff;
+      }
+
+      .submit:hover {
+        background: #4a8cff;
+      }
+
+      .message {
+        min-height: 25px;
+        text-align: center;
+        color: #aaa;
+        margin-bottom: 20px;
+      }
+
+      .chain {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        margin-top: 20px;
+      }
+
+      .word {
+        background: #222;
+        padding: 10px 15px;
+        border-radius: 8px;
+        font-weight: bold;
+      }
+
+      .arrow {
+        color: #666;
+        font-size: 20px;
+      }
+
+      .leaderboard {
+        margin-top: 40px;
+        background: #191919;
+        padding: 20px;
+        border-radius: 12px;
+      }
+
+      .leaderboard h2 {
+        margin-top: 0;
+      }
+
+      .leader-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px;
+        border-bottom: 1px solid #333;
+      }
+
+      .leader-row:last-child {
+        border-bottom: none;
+      }
+
+      .rank {
+        width: 45px;
+        color: #aaa;
+      }
+
+      .username {
+        flex: 1;
+      }
+
+      .leader-score {
+        font-weight: bold;
+      }
+
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.7);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .modal-box {
+        background: #191919;
+        padding: 25px;
+        border-radius: 12px;
+        width: 400px;
+        max-width: 100%;
+      }
+
+      .modal-box h2 {
+        margin-top: 0;
+      }
+
+      .modal-box input {
+        width: 100%;
+        margin: 10px 0;
+      }
+
+      .google {
+        width: 100%;
+        background: white;
+        color: black;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+
+      .google:hover {
+        background: #ddd;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="topbar">
+        <div class="account">
+          <button id="accountButton">Make Account / Sign In</button>
+
+          <span id="usernameDisplay"></span>
+        </div>
+
+        <div class="score">Score: <span id="score">0</span></div>
+      </div>
+
+      <h1>Daily Chain</h1>
+
+      <div class="subtitle">
+        Find a natural phrase from the current word to the target.
+      </div>
+
+      <div class="target">
+        <div>Target</div>
+        <div class="target-word" id="targetWord"></div>
+      </div>
+
+      <div class="current">
+        <div class="current-label">Current word</div>
+        <div class="current-word" id="currentWord"></div>
+      </div>
+
+      <div class="input-area">
+        <input
+          id="wordInput"
+          type="text"
+          autocomplete="off"
+          placeholder="Type the next word..."
+        />
+
+        <button class="submit" id="submitButton">Submit</button>
+      </div>
+
+      <div class="message" id="message"></div>
+
+      <div class="chain" id="chain"></div>
+
+      <div class="leaderboard">
+        <h2>🏆 Leaderboard</h2>
+
+        <div id="leaderboardList">Loading...</div>
+      </div>
+    </div>
+
+    <!-- ACCOUNT MODAL -->
+
+    <div class="modal" id="accountModal">
+      <div class="modal-box">
+        <h2>Make an Account</h2>
+
+        <p>Sign in with Google to save your score and username.</p>
+
+        <button class="google" id="googleButton">Continue with Google</button>
+
+        <div id="usernameSection" class="hidden">
+          <p>Choose your username:</p>
+
+          <input id="usernameInput" maxlength="20" placeholder="Username" />
+
+          <button id="saveUsername">Save Username</button>
+        </div>
+
+        <br />
+
+        <button id="closeModal">Cancel</button>
+      </div>
+    </div>
+
+    <script>
+      /* =========================================================
+   SUPABASE
+========================================================= */
+
+      const SUPABASE_URL = "httpt://jfaxwvxuogccloimwwgx.supabase.co";
+      const SUPABASE_ANON_KEY =
+        "sb_publishable_P7ne8ggmrjJSynGFOgBkQQ_39yCpqrU";
+
+      const supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_ANON_KEY
+      );
+
+      /* =========================================================
+   WORD CONNECTIONS
+========================================================= */
+
+      const wordConnections = {
+        fire: [
+          "hydrant",
+          "truck",
+          "fighter",
+          "alarm",
+          "station",
+          "place",
+          "escape",
+          "drill",
+        ],
+
+        hydrant: ["water", "head", "cap"],
+
+        water: ["bottle", "fall", "melon", "park", "proof", "slide", "way"],
+
+        bottle: ["cap", "neck", "water", "rocket"],
+
+        cap: ["stone", "sleeve"],
+
+        truck: ["driver", "stop", "bed", "load", "yard", "station", "route"],
+
+        driver: ["seat", "license", "school", "door"],
+
+        school: ["bus", "house", "yard", "work", "book", "room", "year"],
+
+        bus: ["stop", "driver", "station", "route", "ride"],
+
+        stop: ["sign", "light", "watch", "button", "gap"],
+
+        sign: ["post", "language", "board", "off", "up"],
+
+        book: ["store", "case", "club", "cover", "mark", "shelf", "worm"],
+
+        store: ["front", "house", "room", "keeper", "manager"],
+
+        house: ["plant", "work", "fly", "party"],
+
+        plant: ["food", "pot", "life", "stand", "house"],
+
+        food: ["truck", "court", "chain", "fight", "bank", "store", "box"],
+
+        box: ["office", "car", "truck", "spring", "score", "top"],
+
+        office: ["chair", "desk", "work", "building", "space"],
+
+        chair: ["lift", "man", "back", "leg", "wheel"],
+
+        wheel: ["chair", "barrow", "house", "base"],
+
+        space: ["bar", "ship", "station", "suit", "time"],
+
+        ship: ["yard", "wreck", "mate", "shape"],
+
+        yard: ["stick", "sale", "work", "house", "bird"],
+
+        bird: ["house", "bath", "cage", "seed", "watch"],
+
+        party: ["hat", "time", "animal", "bus", "line"],
+
+        time: ["line", "zone", "piece", "machine", "table", "travel"],
+
+        line: ["back", "up", "down", "man", "work", "break", "side"],
+
+        back: ["pack", "yard", "ground", "door", "bone", "seat"],
+
+        door: ["bell", "knob", "way", "step", "frame"],
+
+        bell: ["tower", "boy", "pepper", "curve"],
+
+        pepper: ["spray", "corn", "mint"],
+
+        corn: ["bread", "field", "dog", "flake", "meal"],
+
+        bread: ["box", "crumb", "stick", "winner", "basket"],
+
+        basket: ["ball", "case", "weave", "handle"],
+
+        ball: ["game", "park", "room", "point", "player", "field"],
+
+        game: ["room", "plan", "board", "over", "time", "play"],
+
+        room: ["mate", "service", "temperature", "tone", "number"],
+
+        temperature: ["check", "control", "gauge", "change"],
+
+        check: ["book", "point", "mate", "mark", "list", "out"],
+
+        list: ["maker", "price", "item", "box", "number"],
+
+        number: ["one", "two", "line", "plate", "game"],
+
+        plate: ["glass", "number", "holder", "armor", "tectonics"],
+
+        glass: ["house", "door", "window", "bottle", "eye"],
+
+        window: ["seat", "pane", "frame", "shop", "screen"],
+
+        screen: ["door", "time", "play", "shot", "name"],
+
+        shot: ["glass", "clock", "put", "down"],
+
+        clock: ["tower", "work", "wise", "face", "hand"],
+
+        hand: ["bag", "shake", "book", "writing", "stand"],
+
+        bag: ["pipe", "man", "pack", "lady", "boy"],
+
+        man: ["hole", "power", "made", "kind"],
+
+        power: ["plant", "house", "line", "ball", "button"],
+
+        button: ["down", "up", "hole", "press"],
+
+        press: ["box", "conference", "room", "release"],
+
+        conference: ["room", "call", "table", "center"],
+
+        center: ["piece", "field", "stage", "point", "fold"],
+
+        field: ["trip", "goal", "work", "house", "stone"],
+
+        stone: ["wall", "house", "cold", "age", "fruit"],
+
+        wall: ["paper", "street", "flower", "clock", "side"],
+
+        paper: ["clip", "work", "back", "boy", "plane", "weight"],
+
+        clip: ["board", "art", "show"],
+
+        board: ["game", "room", "walk", "member", "house"],
+
+        walk: ["way", "man", "out", "over", "through"],
+
+        way: ["point", "side", "back", "home", "out"],
+
+        home: ["work", "run", "land", "town", "page"],
+
+        run: ["way", "time", "out"],
+      };
+
+      /* =========================================================
+   DAILY CHALLENGES
+========================================================= */
+
+      const challenges = [
+        { start: "fire", target: "truck" },
+        { start: "school", target: "book" },
+        { start: "water", target: "bottle" },
+        { start: "house", target: "plant" },
+        { start: "food", target: "truck" },
+        { start: "game", target: "room" },
+        { start: "book", target: "store" },
+        { start: "ball", target: "game" },
+        { start: "power", target: "plant" },
+        { start: "paper", target: "plane" },
+        { start: "clock", target: "tower" },
+        { start: "door", target: "bell" },
+      ];
+
+      function getDayNumber() {
+        const now = new Date();
+
+        const start = new Date(now.getFullYear(), 0, 0);
+
+        return Math.floor((now - start) / 86400000);
+      }
+
+      const challenge = challenges[getDayNumber() % challenges.length];
+
+      /* =========================================================
+   GAME STATE
+========================================================= */
+
+      let currentWord = challenge.start;
+
+      let chain = [currentWord];
+
+      let score = 0;
+
+      let gameWon = false;
+
+      /* =========================================================
+   DOM
+========================================================= */
+
+      const currentWordElement = document.getElementById("currentWord");
+
+      const targetWordElement = document.getElementById("targetWord");
+
+      const scoreElement = document.getElementById("score");
+
+      const messageElement = document.getElementById("message");
+
+      const chainElement = document.getElementById("chain");
+
+      const wordInput = document.getElementById("wordInput");
+
+      const submitButton = document.getElementById("submitButton");
+
+      const accountButton = document.getElementById("accountButton");
+
+      const accountModal = document.getElementById("accountModal");
+
+      const googleButton = document.getElementById("googleButton");
+
+      const usernameSection = document.getElementById("usernameSection");
+
+      const usernameInput = document.getElementById("usernameInput");
+
+      const saveUsername = document.getElementById("saveUsername");
+
+      const closeModal = document.getElementById("closeModal");
+
+      const usernameDisplay = document.getElementById("usernameDisplay");
+
+      const leaderboardList = document.getElementById("leaderboardList");
+
+      /* =========================================================
+   GAME DISPLAY
+========================================================= */
+
+      function updateGameDisplay() {
+        currentWordElement.textContent = currentWord;
+
+        targetWordElement.textContent = challenge.target;
+
+        scoreElement.textContent = score;
+
+        chainElement.innerHTML = "";
+
+        chain.forEach((word, index) => {
+          const wordElement = document.createElement("div");
+
+          wordElement.className = "word";
+
+          wordElement.textContent = word;
+
+          chainElement.appendChild(wordElement);
+
+          if (index < chain.length - 1) {
+            const arrow = document.createElement("div");
+
+            arrow.className = "arrow";
+
+            arrow.textContent = "→";
+
+            chainElement.appendChild(arrow);
+          }
+        });
+      }
+
+      /* =========================================================
+   SUBMIT WORD
+========================================================= */
+
+      async function submitWord() {
+        if (gameWon) {
+          return;
+        }
+
+        let nextWord = wordInput.value.toLowerCase().replace(/[^a-z]/g, "");
+
+        if (!nextWord) {
+          return;
+        }
+
+        wordInput.value = "";
+
+        /* Prevent reuse */
+
+        if (chain.includes(nextWord)) {
+          messageElement.textContent = "You already used that word.";
+
+          return;
+        }
+
+        /* Check fixed database first */
+
+        const possibleWords = wordConnections[currentWord];
+
+        if (possibleWords && possibleWords.includes(nextWord)) {
+          currentWord = nextWord;
+
+          chain.push(nextWord);
+
+          score += 10;
+
+          messageElement.textContent = "+10";
+
+          updateGameDisplay();
+
+          /* WIN */
+
+          if (currentWord === challenge.target) {
+            gameWon = true;
+
+            score += 50;
+
+            messageElement.textContent = "🎉 You reached the target! +50";
+
+            updateGameDisplay();
+
+            await saveScore();
+          }
+
+          return;
+        }
+
+        /*
+       IMPORTANT:
+
+       A wrong answer does NOT end the game.
+
+       The player stays on the same word
+       and can try another answer.
+    */
+
+        messageElement.textContent = `"${nextWord}" doesn't work after "${currentWord}". Try again.`;
+      }
+
+      /* =========================================================
+   KEYBOARD
+========================================================= */
+
+      wordInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          submitWord();
+        }
+      });
+
+      submitButton.addEventListener("click", submitWord);
+
+      /* =========================================================
+   ACCOUNT MODAL
+========================================================= */
+
+      accountButton.addEventListener("click", async () => {
+        const { data } = await supabaseClient.auth.getUser();
+
+        if (data.user) {
+          await supabaseClient.auth.signOut();
+
+          usernameDisplay.textContent = "";
+
+          accountButton.textContent = "Make Account / Sign In";
+
+          return;
+        }
+
+        accountModal.style.display = "flex";
+      });
+
+      closeModal.addEventListener("click", () => {
+        accountModal.style.display = "none";
+      });
+
+      /* =========================================================
+   GOOGLE LOGIN
+========================================================= */
+
+      googleButton.addEventListener("click", async () => {
+        const { error } = await supabaseClient.auth.signInWithOAuth({
+          provider: "google",
+          options: {
+            redirectTo: window.location.origin,
+          },
+        });
+
+        if (error) {
+          alert("Google login failed: " + error.message);
+        }
+      });
+
+      /* =========================================================
+   CHECK LOGIN
+========================================================= */
+
+      async function checkLogin() {
+        const { data } = await supabaseClient.auth.getUser();
+
+        if (!data.user) {
+          return;
+        }
+
+        accountButton.textContent = "Sign Out";
+
+        /*
+       Look for an existing profile.
+    */
+
+        const { data: profile } = await supabaseClient
+          .from("profiles")
+          .select("*")
+          .eq("id", data.user.id)
+          .maybeSingle();
+
+        if (!profile) {
+          accountModal.style.display = "flex";
+
+          usernameSection.classList.remove("hidden");
+
+          googleButton.classList.add("hidden");
+
+          return;
+        }
+
+        usernameDisplay.textContent = "Logged in as " + profile.username;
+      }
+
+      /* =========================================================
+   CREATE USERNAME
+========================================================= */
+
+      saveUsername.addEventListener("click", async () => {
+        const username = usernameInput.value.trim();
+
+        if (username.length < 3 || username.length > 20) {
+          alert("Username must be 3-20 characters.");
+
+          return;
+        }
+
+        if (!/^[a-zA-Z0-9_]+$/.test(username)) {
+          alert("Use only letters, numbers, and underscores.");
+
+          return;
+        }
+
+        const { data: userData } = await supabaseClient.auth.getUser();
+
+        if (!userData.user) {
+          return;
+        }
+
+        const { error } = await supabaseClient.from("profiles").insert({
+          id: userData.user.id,
+
+          username: username,
+
+          best_score: 0,
+        });
+
+        if (error) {
+          if (error.code === "23505") {
+            alert("That username is already taken.");
+          } else {
+            alert("Could not create account: " + error.message);
+          }
+
+          return;
+        }
+
+        usernameDisplay.textContent = "Logged in as " + username;
+
+        accountModal.style.display = "none";
+
+        usernameSection.classList.add("hidden");
+
+        await loadLeaderboard();
+      });
+
+      /* =========================================================
+   SAVE SCORE
+========================================================= */
+
+      async function saveScore() {
+        const { data: userData } = await supabaseClient.auth.getUser();
+
+        /*
+       Guest players can still play.
+
+       Their score simply isn't saved
+       to the leaderboard.
+    */
+
+        if (!userData.user) {
+          return;
+        }
+
+        const { data: profile } = await supabaseClient
+          .from("profiles")
+          .select("best_score")
+          .eq("id", userData.user.id)
+          .single();
+
+        if (!profile) {
+          return;
+        }
+
+        if (score <= profile.best_score) {
+          return;
+        }
+
+        await supabaseClient
+          .from("profiles")
+          .update({
+            best_score: score,
+          })
+          .eq("id", userData.user.id);
+
+        await loadLeaderboard();
+      }
+
+      /* =========================================================
+   LEADERBOARD
+========================================================= */
+
+      async function loadLeaderboard() {
+        const { data, error } = await supabaseClient
+          .from("profiles")
+          .select("username,best_score")
+          .order("best_score", {
+            ascending: false,
+          })
+          .limit(10);
+
+        if (error) {
+          leaderboardList.textContent = "Could not load leaderboard.";
+
+          return;
+        }
+
+        leaderboardList.innerHTML = "";
+
+        if (!data || data.length === 0) {
+          leaderboardList.textContent = "No scores yet.";
+
+          return;
+        }
+
+        data.forEach((player, index) => {
+          const row = document.createElement("div");
+
+          row.className = "leader-row";
+
+          const rank = document.createElement("div");
+
+          rank.className = "rank";
+
+          rank.textContent = "#" + (index + 1);
+
+          const username = document.createElement("div");
+
+          username.className = "username";
+
+          username.textContent = player.username;
+
+          const playerScore = document.createElement("div");
+
+          playerScore.className = "leader-score";
+
+          playerScore.textContent = player.best_score;
+
+          row.appendChild(rank);
+
+          row.appendChild(username);
+
+          row.appendChild(playerScore);
+
+          leaderboardList.appendChild(row);
+        });
+      }
+
+      /* =========================================================
+   INITIALIZE
+========================================================= */
+
+      updateGameDisplay();
+
+      checkLogin();
+
+      loadLeaderboard();
+
+      /*
+   Refresh login state after Google redirects
+   back to the game.
+*/
+
+      supabaseClient.auth.onAuthStateChange(async () => {
+        await checkLogin();
+
+        await loadLeaderboard();
+      });
+    </script>
+  </body>
+</html>
