@@ -1,245 +1,232 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Daily Chain</title>
+  <title>Daily Chain</title>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<style>
-* {
-  box-sizing: border-box;
-}
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #111;
-  color: white;
-  min-height: 100vh;
-}
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: white;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
 
-.container {
-  width: 900px;
-  max-width: 95%;
-  margin: auto;
-  padding: 30px;
-}
+    .container {
+      width: 900px;
+      max-width: 95%;
+      padding: 30px;
+    }
 
-h1 {
-  text-align: center;
-  margin-bottom: 5px;
-}
+    h1 {
+      text-align: center;
+      margin-bottom: 5px;
+    }
 
-.subtitle {
-  text-align: center;
-  color: #aaa;
-  margin-bottom: 25px;
-}
+    .subtitle {
+      text-align: center;
+      color: #aaa;
+      margin-bottom: 25px;
+    }
 
-.topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 20px;
-}
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
 
-.account {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
+    button {
+      background: #333;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+    }
 
-button {
-  background: #333;
-  color: white;
-  border: none;
-  padding: 10px 16px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 15px;
-}
+    button:hover {
+      background: #444;
+    }
 
-button:hover {
-  background: #444;
-}
+    .account {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-.score {
-  background: #191919;
-  border-radius: 10px;
-  padding: 12px 18px;
-  font-size: 18px;
-}
+    .score {
+      background: #191919;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 18px;
+    }
 
-.target {
-  text-align: center;
-  background: #191919;
-  padding: 20px;
-  border-radius: 12px;
-  margin-bottom: 20px;
-}
+    .target {
+      text-align: center;
+      background: #191919;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
 
-.target-word {
-  font-size: 35px;
-  font-weight: bold;
-  color: #6cff8d;
-}
+    .countdown {
+      text-align: center;
+      color: #aaa;
+      margin: -8px 0 20px;
+      font-size: 15px;
+    }
 
-.current {
-  text-align: center;
-  margin-bottom: 20px;
-}
+    .target-word {
+      font-size: 35px;
+      font-weight: bold;
+      color: #6cff8d;
+    }
 
-.current-label {
-  color: #999;
-}
+    .current {
+      text-align: center;
+      margin-bottom: 20px;
+    }
 
-.current-word {
-  font-size: 30px;
-  font-weight: bold;
-}
+    .current-label {
+      color: #999;
+    }
 
-.input-area {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 15px;
-}
+    .current-word {
+      font-size: 30px;
+      font-weight: bold;
+    }
 
-input {
-  flex: 1;
-  padding: 14px;
-  font-size: 18px;
-  border-radius: 8px;
-  border: none;
-  outline: none;
-}
+    .input-area {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
 
-.submit {
-  background: #2d7dff;
-}
+    input {
+      flex: 1;
+      padding: 14px;
+      font-size: 18px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+    }
 
-.submit:hover {
-  background: #4a8cff;
-}
+    .submit {
+      background: #2d7dff;
+    }
 
-.message {
-  min-height: 25px;
-  text-align: center;
-  color: #aaa;
-  margin-bottom: 20px;
-}
+    .submit:hover {
+      background: #4a8cff;
+    }
 
-.chain {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  margin-top: 20px;
-}
+    .message {
+      min-height: 25px;
+      text-align: center;
+      color: #aaa;
+      margin-bottom: 20px;
+    }
 
-.word {
-  background: #222;
-  padding: 10px 15px;
-  border-radius: 8px;
-  font-weight: bold;
-}
+    .chain {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 20px;
+    }
 
-.arrow {
-  color: #666;
-  font-size: 20px;
-}
+    .word {
+      background: #222;
+      padding: 10px 15px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
 
-.leaderboard {
-  margin-top: 40px;
-  background: #191919;
-  padding: 20px;
-  border-radius: 12px;
-}
+    .arrow {
+      color: #666;
+      font-size: 20px;
+    }
 
-.leaderboard h2 {
-  margin-top: 0;
-}
+    .leaderboard {
+      margin-top: 40px;
+      background: #191919;
+      padding: 20px;
+      border-radius: 12px;
+    }
 
-.leader-row {
-  display: flex;
-  justify-content: space-between;
-  padding: 10px;
-  border-bottom: 1px solid #333;
-}
+    .leaderboard h2 {
+      margin-top: 0;
+    }
 
-.leader-row:last-child {
-  border-bottom: none;
-}
+    .leader-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px;
+      border-bottom: 1px solid #333;
+    }
 
-.rank {
-  width: 45px;
-  color: #aaa;
-}
+    .leader-row:last-child {
+      border-bottom: none;
+    }
 
-.username {
-  flex: 1;
-}
+    .rank {
+      width: 45px;
+      color: #aaa;
+    }
 
-.leader-score {
-  font-weight: bold;
-}
+    .username {
+      flex: 1;
+    }
 
-.modal {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,.7);
-  display: none;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-}
+    .leader-score {
+      font-weight: bold;
+    }
 
-.modal-box {
-  background: #191919;
-  padding: 25px;
-  border-radius: 12px;
-  width: 400px;
-  max-width: 100%;
-}
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
 
-.modal-box h2 {
-  margin-top: 0;
-}
+    .modal-box {
+      background: #191919;
+      padding: 25px;
+      border-radius: 12px;
+      width: 400px;
+      max-width: 100%;
+    }
 
-.modal-box input {
-  width: 100%;
-  margin: 8px 0;
-}
+    .modal-box h2 {
+      margin-top: 0;
+    }
 
-.modal-box button {
-  margin-top: 5px;
-}
+    .modal-box input {
+      width: 100%;
+      margin: 10px 0;
+    }
 
-.auth-message {
-  min-height: 25px;
-  color: #ff7777;
-  margin-top: 10px;
-}
-
-.hidden {
-  display: none !important;
-}
-
-.switch {
-  color: #6ca8ff;
-  cursor: pointer;
-  text-decoration: underline;
-}
-
-.account-info {
-  color: #aaa;
-  font-size: 14px;
-}
-</style>
+    .hidden {
+      display: none !important;
+    }
+  </style>
 </head>
 
 <body>
@@ -251,13 +238,10 @@ input {
     <div class="account">
 
       <button id="accountButton">
-        Sign In / Sign Up
+        Make Account / Sign In
       </button>
 
-      <span
-        id="usernameDisplay"
-        class="account-info">
-      </span>
+      <span id="usernameDisplay"></span>
 
     </div>
 
@@ -267,13 +251,11 @@ input {
 
   </div>
 
-
   <h1>Daily Chain</h1>
 
   <div class="subtitle">
     Find a natural phrase from the current word to the target.
   </div>
-
 
   <div class="target">
 
@@ -286,6 +268,10 @@ input {
 
   </div>
 
+  <div class="countdown">
+    Next challenge in
+    <span id="countdown">--:--:--</span>
+  </div>
 
   <div class="current">
 
@@ -299,7 +285,6 @@ input {
     </div>
 
   </div>
-
 
   <div class="input-area">
 
@@ -318,18 +303,15 @@ input {
 
   </div>
 
-
   <div
     class="message"
     id="message">
   </div>
 
-
   <div
     class="chain"
     id="chain">
   </div>
-
 
   <div class="leaderboard">
 
@@ -352,90 +334,57 @@ input {
 
   <div class="modal-box">
 
-    <h2 id="authTitle">
-      Sign In
+    <h2 id="accountTitle">
+      Login
     </h2>
 
+    <p id="accountText">
+      Sign in to save your score and appear on the leaderboard.
+    </p>
 
-    <div id="loginSection">
+    <input
+      id="emailInput"
+      type="email"
+      autocomplete="email"
+      placeholder="Email"
+    >
 
-      <input
-        id="loginEmail"
-        type="email"
-        placeholder="Email"
-        autocomplete="email"
-      >
-
-      <input
-        id="loginPassword"
-        type="password"
-        placeholder="Password"
-        autocomplete="current-password"
-      >
-
-      <button id="loginButton">
-        Sign In
-      </button>
-
-      <p>
-        Don't have an account?
-        <span
-          class="switch"
-          id="showSignup">
-          Sign Up
-        </span>
-      </p>
-
-    </div>
-
+    <input
+      id="passwordInput"
+      type="password"
+      autocomplete="current-password"
+      placeholder="Password"
+    >
 
     <div
-      id="signupSection"
+      id="usernameSection"
       class="hidden">
 
       <input
-        id="signupEmail"
-        type="email"
-        placeholder="Email"
-        autocomplete="email"
-      >
-
-      <input
-        id="signupPassword"
-        type="password"
-        placeholder="Password"
-        autocomplete="new-password"
-      >
-
-      <input
-        id="signupUsername"
-        type="text"
-        placeholder="Username"
+        id="usernameInput"
         maxlength="20"
-        autocomplete="username"
+        autocomplete="off"
+        placeholder="Username"
       >
-
-      <button id="signupButton">
-        Create Account
-      </button>
-
-      <p>
-        Already have an account?
-        <span
-          class="switch"
-          id="showLogin">
-          Sign In
-        </span>
-      </p>
 
     </div>
 
+    <button id="authButton">
+      Sign In
+    </button>
+
+    <button id="switchAuthButton">
+      Make an Account
+    </button>
 
     <div
-      id="authMessage"
-      class="auth-message">
+      id="accountError"
+      style="
+        color:#ff7777;
+        min-height:24px;
+        margin-top:10px;
+      ">
     </div>
-
 
     <br>
 
@@ -995,98 +944,201 @@ const wordConnections = {
 
 
 /* =========================================================
-   DAILY CHALLENGES
+   DAILY CHALLENGE
 ========================================================= */
 
-const challenges = [
+/*
+   This random generator is seeded.
 
-  {
-    start: "fire",
-    target: "truck"
-  },
+   That means:
 
-  {
-    start: "school",
-    target: "book"
-  },
+   November 29 -> same result every time
+   November 30 -> different result
 
-  {
-    start: "water",
-    target: "bottle"
-  },
+   Everyone playing on the same date
+   gets the same challenge.
+*/
 
-  {
-    start: "house",
-    target: "plant"
-  },
+function seededRandom(seed) {
 
-  {
-    start: "food",
-    target: "truck"
-  },
+  let value = seed >>> 0;
 
-  {
-    start: "game",
-    target: "room"
-  },
+  return function () {
 
-  {
-    start: "book",
-    target: "store"
-  },
+    value += 0x6D2B79F5;
 
-  {
-    start: "ball",
-    target: "game"
-  },
+    let t = value;
 
-  {
-    start: "power",
-    target: "plant"
-  },
-
-  {
-    start: "paper",
-    target: "plane"
-  },
-
-  {
-    start: "clock",
-    target: "tower"
-  },
-
-  {
-    start: "door",
-    target: "bell"
-  }
-
-];
-
-
-function getDayNumber() {
-
-  const now =
-    new Date();
-
-  const start =
-    new Date(
-      now.getFullYear(),
-      0,
-      0
+    t = Math.imul(
+      t ^ (t >>> 15),
+      t | 1
     );
 
-  return Math.floor(
-    (now - start) / 86400000
+    t ^= t +
+      Math.imul(
+        t ^ (t >>> 7),
+        t | 61
+      );
+
+    return (
+      (t ^ (t >>> 14)) >>> 0
+    ) / 4294967296;
+
+  };
+
+}
+
+
+/*
+   Creates a date key such as:
+
+   2026-11-29
+*/
+
+function getDayKey() {
+
+  const now = new Date();
+
+  return (
+    now.getFullYear() +
+    "-" +
+    (now.getMonth() + 1) +
+    "-" +
+    now.getDate()
   );
 
 }
 
 
+/*
+   Turn the date into a number.
+
+   Same date = same seed.
+*/
+
+function getDaySeed() {
+
+  const key = getDayKey();
+
+  let hash = 2166136261;
+
+  for (
+    let i = 0;
+    i < key.length;
+    i++
+  ) {
+
+    hash ^= key.charCodeAt(i);
+
+    hash = Math.imul(
+      hash,
+      16777619
+    );
+
+  }
+
+  return hash >>> 0;
+
+}
+
+
+/*
+   Generate today's challenge.
+
+   We choose a starting word and then
+   randomly walk through valid connections.
+
+   Because every step comes from
+   wordConnections, the target is reachable.
+*/
+
+function makeDailyChallenge() {
+
+  const random =
+    seededRandom(getDaySeed());
+
+  const words =
+    Object.keys(wordConnections);
+
+  const start =
+    words[
+      Math.floor(
+        random() * words.length
+      )
+    ];
+
+  let current = start;
+
+  let target = start;
+
+  /*
+     Make the chain between
+     3 and 6 connections long.
+  */
+
+  const steps =
+    3 +
+    Math.floor(
+      random() * 4
+    );
+
+  for (
+    let i = 0;
+    i < steps;
+    i++
+  ) {
+
+    const options =
+      wordConnections[current] || [];
+
+    if (options.length === 0) {
+      break;
+    }
+
+    target =
+      options[
+        Math.floor(
+          random() * options.length
+        )
+      ];
+
+    current = target;
+
+  }
+
+  /*
+     Don't make start and target
+     the same word.
+  */
+
+  if (target === start) {
+
+    const options =
+      wordConnections[start] || [];
+
+    if (options.length > 0) {
+
+      target =
+        options[
+          Math.floor(
+            random() * options.length
+          )
+        ];
+
+    }
+
+  }
+
+  return {
+    start: start,
+    target: target
+  };
+
+}
+
+
 const challenge =
-  challenges[
-    getDayNumber() %
-    challenges.length
-  ];
+  makeDailyChallenge();
 
 
 /* =========================================================
@@ -1154,6 +1206,51 @@ const accountModal =
     "accountModal"
   );
 
+const emailInput =
+  document.getElementById(
+    "emailInput"
+  );
+
+const passwordInput =
+  document.getElementById(
+    "passwordInput"
+  );
+
+const authButton =
+  document.getElementById(
+    "authButton"
+  );
+
+const switchAuthButton =
+  document.getElementById(
+    "switchAuthButton"
+  );
+
+const usernameSection =
+  document.getElementById(
+    "usernameSection"
+  );
+
+const usernameInput =
+  document.getElementById(
+    "usernameInput"
+  );
+
+const accountTitle =
+  document.getElementById(
+    "accountTitle"
+  );
+
+const accountText =
+  document.getElementById(
+    "accountText"
+  );
+
+const accountError =
+  document.getElementById(
+    "accountError"
+  );
+
 const closeModal =
   document.getElementById(
     "closeModal"
@@ -1167,71 +1264,6 @@ const usernameDisplay =
 const leaderboardList =
   document.getElementById(
     "leaderboardList"
-  );
-
-const loginSection =
-  document.getElementById(
-    "loginSection"
-  );
-
-const signupSection =
-  document.getElementById(
-    "signupSection"
-  );
-
-const authTitle =
-  document.getElementById(
-    "authTitle"
-  );
-
-const authMessage =
-  document.getElementById(
-    "authMessage"
-  );
-
-const loginEmail =
-  document.getElementById(
-    "loginEmail"
-  );
-
-const loginPassword =
-  document.getElementById(
-    "loginPassword"
-  );
-
-const signupEmail =
-  document.getElementById(
-    "signupEmail"
-  );
-
-const signupPassword =
-  document.getElementById(
-    "signupPassword"
-  );
-
-const signupUsername =
-  document.getElementById(
-    "signupUsername"
-  );
-
-const loginButton =
-  document.getElementById(
-    "loginButton"
-  );
-
-const signupButton =
-  document.getElementById(
-    "signupButton"
-  );
-
-const showSignup =
-  document.getElementById(
-    "showSignup"
-  );
-
-const showLogin =
-  document.getElementById(
-    "showLogin"
   );
 
 
@@ -1321,31 +1353,37 @@ async function submitWord() {
     return;
   }
 
-  wordInput.value =
-    "";
+  wordInput.value = "";
+
+
+  /*
+     Don't let the player
+     reuse a word.
+  */
 
   if (
-    chain.includes(
-      nextWord
-    )
+    chain.includes(nextWord)
   ) {
 
     messageElement.textContent =
       "You already used that word.";
 
     return;
+
   }
 
+
+  /*
+     Check the fixed word database FIRST.
+  */
+
   const possibleWords =
-    wordConnections[
-      currentWord
-    ];
+    wordConnections[currentWord];
+
 
   if (
     possibleWords &&
-    possibleWords.includes(
-      nextWord
-    )
+    possibleWords.includes(nextWord)
   ) {
 
     currentWord =
@@ -1363,13 +1401,16 @@ async function submitWord() {
     updateGameDisplay();
 
 
+    /*
+       WIN
+    */
+
     if (
       currentWord ===
       challenge.target
     ) {
 
-      gameWon =
-        true;
+      gameWon = true;
 
       score += 50;
 
@@ -1383,8 +1424,14 @@ async function submitWord() {
     }
 
     return;
+
   }
 
+
+  /*
+     WRONG ANSWERS DO NOT
+     END THE GAME.
+  */
 
   messageElement.textContent =
     `"${nextWord}" doesn't work after "${currentWord}". Try again.`;
@@ -1393,12 +1440,12 @@ async function submitWord() {
 
 
 /* =========================================================
-   INPUT
+   KEYBOARD
 ========================================================= */
 
 wordInput.addEventListener(
   "keydown",
-  function(event) {
+  (event) => {
 
     if (
       event.key === "Enter"
@@ -1419,39 +1466,116 @@ submitButton.addEventListener(
 
 
 /* =========================================================
-   ACCOUNT MODAL
+   EMAIL ACCOUNT / AUTH
 ========================================================= */
+
+let authMode =
+  "login";
+
+
+function showAuthMode(mode) {
+
+  authMode =
+    mode;
+
+  accountError.textContent =
+    "";
+
+  emailInput.value =
+    "";
+
+  passwordInput.value =
+    "";
+
+  usernameInput.value =
+    "";
+
+
+  if (
+    mode === "signup"
+  ) {
+
+    accountTitle.textContent =
+      "Make an Account";
+
+    accountText.textContent =
+      "Create an account with your email, password, and username.";
+
+    usernameSection.classList.remove(
+      "hidden"
+    );
+
+    authButton.textContent =
+      "Create Account";
+
+    switchAuthButton.textContent =
+      "Already have an account? Sign In";
+
+  } else {
+
+    accountTitle.textContent =
+      "Login";
+
+    accountText.textContent =
+      "Sign in to save your score and appear on the leaderboard.";
+
+    usernameSection.classList.add(
+      "hidden"
+    );
+
+    authButton.textContent =
+      "Sign In";
+
+    switchAuthButton.textContent =
+      "Make an Account";
+
+  }
+
+}
+
+
+/*
+   Open account window.
+*/
 
 accountButton.addEventListener(
   "click",
-  async function() {
+  async () => {
 
     const {
       data
     } =
-      await supabaseClient.auth.getUser();
+      await supabaseClient
+        .auth
+        .getUser();
 
-    if (
-      data.user
-    ) {
+    if (data.user) {
 
-      await supabaseClient.auth.signOut();
+      await supabaseClient
+        .auth
+        .signOut();
 
       usernameDisplay.textContent =
         "";
 
       accountButton.textContent =
-        "Sign In / Sign Up";
+        "Make Account / Sign In";
+
+      messageElement.textContent =
+        "Signed out.";
 
       return;
 
     }
 
-    authMessage.textContent =
-      "";
+    showAuthMode(
+      "login"
+    );
 
     accountModal.style.display =
       "flex";
+
+    emailInput.focus();
 
   }
 );
@@ -1459,286 +1583,48 @@ accountButton.addEventListener(
 
 closeModal.addEventListener(
   "click",
-  function() {
+  () => {
 
     accountModal.style.display =
       "none";
 
-    authMessage.textContent =
+    accountError.textContent =
       "";
 
   }
 );
 
 
-/* =========================================================
-   SWITCH LOGIN / SIGNUP
-========================================================= */
-
-showSignup.addEventListener(
+switchAuthButton.addEventListener(
   "click",
-  function() {
+  () => {
 
-    loginSection.classList.add(
-      "hidden"
+    showAuthMode(
+      authMode === "login"
+        ? "signup"
+        : "login"
     );
-
-    signupSection.classList.remove(
-      "hidden"
-    );
-
-    authTitle.textContent =
-      "Create Account";
-
-    authMessage.textContent =
-      "";
 
   }
 );
 
 
-showLogin.addEventListener(
+/*
+   Sign in / create account.
+*/
+
+authButton.addEventListener(
   "click",
-  function() {
-
-    signupSection.classList.add(
-      "hidden"
-    );
-
-    loginSection.classList.remove(
-      "hidden"
-    );
-
-    authTitle.textContent =
-      "Sign In";
-
-    authMessage.textContent =
-      "";
-
-  }
-);
-
-
-/* =========================================================
-   SIGN UP
-========================================================= */
-
-signupButton.addEventListener(
-  "click",
-  async function() {
-
-    authMessage.textContent =
-      "Creating account...";
-
+  async () => {
 
     const email =
-      signupEmail.value.trim();
+      emailInput.value.trim();
 
     const password =
-      signupPassword.value;
+      passwordInput.value;
 
-    const username =
-      signupUsername.value.trim();
-
-
-    if (
-      !email ||
-      !password ||
-      !username
-    ) {
-
-      authMessage.textContent =
-        "Fill in all three fields.";
-
-      return;
-
-    }
-
-
-    if (
-      password.length < 6
-    ) {
-
-      authMessage.textContent =
-        "Password must be at least 6 characters.";
-
-      return;
-
-    }
-
-
-    if (
-      username.length < 3 ||
-      username.length > 20
-    ) {
-
-      authMessage.textContent =
-        "Username must be 3-20 characters.";
-
-      return;
-
-    }
-
-
-    if (
-      !/^[a-zA-Z0-9_]+$/.test(
-        username
-      )
-    ) {
-
-      authMessage.textContent =
-        "Username can only use letters, numbers, and underscores.";
-
-      return;
-
-    }
-
-
-    /*
-      Check username first.
-    */
-
-    const {
-      data: existingUsername
-    } =
-      await supabaseClient
-        .from("profiles")
-        .select("id")
-        .eq(
-          "username",
-          username
-        )
-        .maybeSingle();
-
-
-    if (
-      existingUsername
-    ) {
-
-      authMessage.textContent =
-        "That username is already taken.";
-
-      return;
-
-    }
-
-
-    const {
-      data,
-      error
-    } =
-      await supabaseClient.auth.signUp(
-        {
-          email:
-            email,
-
-          password:
-            password
-        }
-      );
-
-
-    if (error) {
-
-      authMessage.textContent =
-        error.message;
-
-      return;
-
-    }
-
-
-    /*
-      If email confirmation is disabled,
-      Supabase gives us a session immediately.
-    */
-
-    if (
-      data.session &&
-      data.user
-    ) {
-
-      const {
-        error: profileError
-      } =
-        await supabaseClient
-          .from("profiles")
-          .insert(
-            {
-              id:
-                data.user.id,
-
-              username:
-                username,
-
-              best_score:
-                0
-            }
-          );
-
-
-      if (profileError) {
-
-        authMessage.textContent =
-          "Account created, but the username could not be saved: " +
-          profileError.message;
-
-        return;
-
-      }
-
-
-      usernameDisplay.textContent =
-        "Logged in as " +
-        username;
-
-      accountButton.textContent =
-        "Sign Out";
-
-      accountModal.style.display =
-        "none";
-
-      await loadLeaderboard();
-
-    } else {
-
-      /*
-        Email confirmation is enabled.
-        The profile gets created after the
-        user confirms their email and signs in.
-      */
-
-      localStorage.setItem(
-        "pendingUsername",
-        username
-      );
-
-      authMessage.textContent =
-        "Account created! Check your email to confirm your account, then sign in.";
-
-    }
-
-  }
-);
-
-
-/* =========================================================
-   SIGN IN
-========================================================= */
-
-loginButton.addEventListener(
-  "click",
-  async function() {
-
-    authMessage.textContent =
-      "Signing in...";
-
-
-    const email =
-      loginEmail.value.trim();
-
-    const password =
-      loginPassword.value;
+    accountError.textContent =
+      "";
 
 
     if (
@@ -1746,7 +1632,7 @@ loginButton.addEventListener(
       !password
     ) {
 
-      authMessage.textContent =
+      accountError.textContent =
         "Enter your email and password.";
 
       return;
@@ -1754,24 +1640,153 @@ loginButton.addEventListener(
     }
 
 
+    /* =========================
+       SIGN UP
+    ========================= */
+
+    if (
+      authMode === "signup"
+    ) {
+
+      const username =
+        usernameInput.value.trim();
+
+
+      if (
+        username.length < 3 ||
+        username.length > 20
+      ) {
+
+        accountError.textContent =
+          "Username must be 3-20 characters.";
+
+        return;
+
+      }
+
+
+      if (
+        !/^[a-zA-Z0-9_]+$/.test(
+          username
+        )
+      ) {
+
+        accountError.textContent =
+          "Use only letters, numbers, and underscores.";
+
+        return;
+
+      }
+
+
+      /*
+         Remember the username while
+         the user confirms their email.
+      */
+
+      localStorage.setItem(
+        "pendingUsername",
+        username
+      );
+
+
+      /*
+         Send the user back to
+         the GitHub Pages site.
+      */
+
+      const redirectUrl =
+        window.location.origin +
+        window.location.pathname;
+
+
+      const {
+        data,
+        error
+      } =
+        await supabaseClient
+          .auth
+          .signUp({
+
+            email:
+              email,
+
+            password:
+              password,
+
+            options: {
+
+              emailRedirectTo:
+                redirectUrl
+
+            }
+
+          });
+
+
+      if (error) {
+
+        localStorage.removeItem(
+          "pendingUsername"
+        );
+
+        accountError.textContent =
+          error.message;
+
+        return;
+
+      }
+
+
+      /*
+         If email confirmation is
+         disabled, we can immediately
+         create the profile.
+      */
+
+      if (
+        data.session
+      ) {
+
+        await finishProfileSetup(
+          username
+        );
+
+      } else {
+
+        accountError.textContent =
+          "Account created! Check your email to confirm it, then come back here.";
+
+      }
+
+      return;
+
+    }
+
+
+    /* =========================
+       LOGIN
+    ========================= */
+
     const {
-      data,
       error
     } =
-      await supabaseClient.auth.signInWithPassword(
-        {
+      await supabaseClient
+        .auth
+        .signInWithPassword({
+
           email:
             email,
 
           password:
             password
-        }
-      );
+
+        });
 
 
     if (error) {
 
-      authMessage.textContent =
+      accountError.textContent =
         error.message;
 
       return;
@@ -1779,136 +1794,197 @@ loginButton.addEventListener(
     }
 
 
-    if (
-      !data.user
-    ) {
-
-      authMessage.textContent =
-        "Login failed.";
-
-      return;
-
-    }
-
-
-    /*
-      Look for their profile.
-    */
-
-    let {
-      data: profile
-    } =
-      await supabaseClient
-        .from("profiles")
-        .select("*")
-        .eq(
-          "id",
-          data.user.id
-        )
-        .maybeSingle();
-
-
-    /*
-      If they made an account before
-      this version of the game, use
-      their saved pending username.
-    */
-
-    if (
-      !profile
-    ) {
-
-      const pendingUsername =
-        localStorage.getItem(
-          "pendingUsername"
-        );
-
-
-      if (
-        pendingUsername
-      ) {
-
-        const {
-          error: profileError
-        } =
-          await supabaseClient
-            .from("profiles")
-            .insert(
-              {
-                id:
-                  data.user.id,
-
-                username:
-                  pendingUsername,
-
-                best_score:
-                  0
-              }
-            );
-
-
-        if (
-          !profileError
-        ) {
-
-          localStorage.removeItem(
-            "pendingUsername"
-          );
-
-
-          const result =
-            await supabaseClient
-              .from("profiles")
-              .select("*")
-              .eq(
-                "id",
-                data.user.id
-              )
-              .single();
-
-
-          profile =
-            result.data;
-
-        }
-
-      }
-
-    }
-
-
-    if (
-      !profile
-    ) {
-
-      authMessage.textContent =
-        "Your account works, but you don't have a username yet.";
-
-      return;
-
-    }
-
-
-    usernameDisplay.textContent =
-      "Logged in as " +
-      profile.username;
-
-    accountButton.textContent =
-      "Sign Out";
-
     accountModal.style.display =
       "none";
 
-    loginEmail.value =
-      "";
-
-    loginPassword.value =
-      "";
-
-    await loadLeaderboard();
+    await checkLogin();
 
   }
 );
+
+
+/* =========================================================
+   FINISH PROFILE SETUP
+========================================================= */
+
+async function finishProfileSetup(
+  username
+) {
+
+  const {
+    data: userData
+  } =
+    await supabaseClient
+      .auth
+      .getUser();
+
+
+  if (
+    !userData.user
+  ) {
+
+    return;
+
+  }
+
+
+  const {
+    error
+  } =
+    await supabaseClient
+      .from("profiles")
+      .insert({
+
+        id:
+          userData.user.id,
+
+        username:
+          username,
+
+        best_score:
+          0
+
+      });
+
+
+  if (error) {
+
+    if (
+      error.code ===
+      "23505"
+    ) {
+
+      accountError.textContent =
+        "That username is already taken.";
+
+    } else {
+
+      accountError.textContent =
+        "Could not create profile: " +
+        error.message;
+
+    }
+
+    return;
+
+  }
+
+
+  localStorage.removeItem(
+    "pendingUsername"
+  );
+
+
+  usernameDisplay.textContent =
+    "Logged in as " +
+    username;
+
+  accountButton.textContent =
+    "Sign Out";
+
+  accountModal.style.display =
+    "none";
+
+  await loadLeaderboard();
+
+}
+
+
+/* =========================================================
+   CHECK LOGIN
+========================================================= */
+
+async function checkLogin() {
+
+  const {
+    data,
+    error
+  } =
+    await supabaseClient
+      .auth
+      .getUser();
+
+
+  if (
+    error ||
+    !data.user
+  ) {
+
+    return;
+
+  }
+
+
+  accountButton.textContent =
+    "Sign Out";
+
+
+  const {
+    data: profile
+  } =
+    await supabaseClient
+      .from("profiles")
+      .select("*")
+      .eq(
+        "id",
+        data.user.id
+      )
+      .maybeSingle();
+
+
+  /*
+     Profile doesn't exist yet.
+
+     This happens after the user
+     confirms their email.
+  */
+
+  if (!profile) {
+
+    const pendingUsername =
+      localStorage.getItem(
+        "pendingUsername"
+      );
+
+
+    if (
+      pendingUsername
+    ) {
+
+      await finishProfileSetup(
+        pendingUsername
+      );
+
+      return;
+
+    }
+
+
+    /*
+       If the username wasn't saved,
+       ask the user to choose one.
+    */
+
+    showAuthMode(
+      "signup"
+    );
+
+    accountModal.style.display =
+      "flex";
+
+    accountError.textContent =
+      "Choose a username to finish setting up your account.";
+
+    return;
+
+  }
+
+
+  usernameDisplay.textContent =
+    "Logged in as " +
+    profile.username;
+
+}
 
 
 /* =========================================================
@@ -1918,13 +1994,22 @@ loginButton.addEventListener(
 async function saveScore() {
 
   const {
-    data
+    data: userData
   } =
-    await supabaseClient.auth.getUser();
+    await supabaseClient
+      .auth
+      .getUser();
 
+
+  /*
+     Guests can play.
+
+     They just don't get a
+     leaderboard score.
+  */
 
   if (
-    !data.user
+    !userData.user
   ) {
 
     return;
@@ -1940,19 +2025,22 @@ async function saveScore() {
       .select("best_score")
       .eq(
         "id",
-        data.user.id
+        userData.user.id
       )
-      .maybeSingle();
+      .single();
 
 
-  if (
-    !profile
-  ) {
+  if (!profile) {
 
     return;
 
   }
 
+
+  /*
+     Only save if this is
+     the player's best score.
+  */
 
   if (
     score <=
@@ -1966,15 +2054,15 @@ async function saveScore() {
 
   await supabaseClient
     .from("profiles")
-    .update(
-      {
-        best_score:
-          score
-      }
-    )
+    .update({
+
+      best_score:
+        score
+
+    })
     .eq(
       "id",
-      data.user.id
+      userData.user.id
     );
 
 
@@ -2008,9 +2096,7 @@ async function loadLeaderboard() {
       .limit(10);
 
 
-  if (
-    error
-  ) {
+  if (error) {
 
     leaderboardList.textContent =
       "Could not load leaderboard.";
@@ -2038,7 +2124,7 @@ async function loadLeaderboard() {
 
 
   data.forEach(
-    function(player, index) {
+    (player, index) => {
 
       const row =
         document.createElement(
@@ -2098,7 +2184,6 @@ async function loadLeaderboard() {
         playerScore
       );
 
-
       leaderboardList.appendChild(
         row
       );
@@ -2110,54 +2195,100 @@ async function loadLeaderboard() {
 
 
 /* =========================================================
-   CHECK LOGIN
+   COUNTDOWN TO NEXT DAY
 ========================================================= */
 
-async function checkLogin() {
+function updateCountdown() {
 
-  const {
-    data
-  } =
-    await supabaseClient.auth.getUser();
+  const now =
+    new Date();
+
+
+  /*
+     Create midnight tomorrow.
+  */
+
+  const tomorrow =
+    new Date(now);
+
+
+  tomorrow.setDate(
+    now.getDate() + 1
+  );
+
+  tomorrow.setHours(
+    0,
+    0,
+    0,
+    0
+  );
+
+
+  let remaining =
+    tomorrow - now;
 
 
   if (
-    !data.user
+    remaining < 0
   ) {
 
-    return;
+    remaining = 0;
 
   }
 
 
-  accountButton.textContent =
-    "Sign Out";
+  const totalSeconds =
+    Math.floor(
+      remaining / 1000
+    );
 
 
-  const {
-    data: profile
-  } =
-    await supabaseClient
-      .from("profiles")
-      .select("*")
-      .eq(
-        "id",
-        data.user.id
-      )
-      .maybeSingle();
+  const hours =
+    Math.floor(
+      totalSeconds / 3600
+    );
 
 
-  if (
-    profile
-  ) {
+  const minutes =
+    Math.floor(
+      (totalSeconds % 3600) / 60
+    );
 
-    usernameDisplay.textContent =
-      "Logged in as " +
-      profile.username;
 
-  }
+  const seconds =
+    totalSeconds % 60;
+
+
+  document.getElementById(
+    "countdown"
+  ).textContent =
+
+    String(hours)
+      .padStart(2, "0")
+
+    + ":" +
+
+    String(minutes)
+      .padStart(2, "0")
+
+    + ":" +
+
+    String(seconds)
+      .padStart(2, "0");
 
 }
+
+
+/*
+   Update countdown every second.
+*/
+
+updateCountdown();
+
+setInterval(
+  updateCountdown,
+  1000
+);
 
 
 /* =========================================================
@@ -2171,8 +2302,12 @@ checkLogin();
 loadLeaderboard();
 
 
+/*
+   Keep login state updated.
+*/
+
 supabaseClient.auth.onAuthStateChange(
-  async function() {
+  async () => {
 
     await checkLogin();
 
