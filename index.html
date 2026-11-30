@@ -9,299 +9,277 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-  * {
-    box-sizing: border-box;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #121212;
+  color: white;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.container {
+  width: 100%;
+  max-width: 800px;
+  padding: 30px 20px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #aaa;
+  margin-bottom: 25px;
+}
+
+.card {
+  background: #1e1e1e;
+  border-radius: 15px;
+  padding: 25px;
+  margin-bottom: 20px;
+}
+
+.word {
+  font-size: 36px;
+  font-weight: bold;
+  text-align: center;
+  margin: 15px 0;
+}
+
+.arrow {
+  text-align: center;
+  font-size: 25px;
+  color: #888;
+}
+
+.target {
+  color: #5cff75;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 8px;
+  background: #2b2b2b;
+  color: white;
+  font-size: 16px;
+  outline: none;
+}
+
+input:focus {
+  outline: 2px solid #5865f2;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 11px 15px;
+  cursor: pointer;
+  color: white;
+  background: #5865f2;
+  font-size: 15px;
+}
+
+button:hover {
+  filter: brightness(1.1);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.main-button {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.secondary-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.secondary-buttons button {
+  flex: 1;
+  min-width: 120px;
+}
+
+.message {
+  text-align: center;
+  min-height: 25px;
+  margin-top: 15px;
+  color: #ddd;
+}
+
+.score {
+  text-align: center;
+  font-size: 24px;
+  margin: 15px 0;
+}
+
+.chain {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.chain-word {
+  background: #333;
+  padding: 7px 11px;
+  border-radius: 20px;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 20px;
+  color: #bbb;
+  flex-wrap: wrap;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#countdown {
+  text-align: center;
+  font-size: 20px;
+  color: #aaa;
+  margin-bottom: 20px;
+}
+
+.word-list {
+  background: #292929;
+  border-radius: 8px;
+  padding: 15px;
+  margin-top: 10px;
+  line-height: 1.7;
+}
+
+.account-button {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.7);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-box {
+  width: 90%;
+  max-width: 400px;
+  background: #1e1e1e;
+  border-radius: 15px;
+  padding: 25px;
+}
+
+.modal-box h2 {
+  margin-top: 0;
+}
+
+.modal-box input {
+  margin-bottom: 10px;
+}
+
+.form-button {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.auth-message {
+  margin-top: 12px;
+  text-align: center;
+  color: #ddd;
+  min-height: 20px;
+}
+
+.close-button {
+  background: #444;
+}
+
+.leaderboard-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.leaderboard-tab {
+  background: #333;
+  flex: 1;
+  min-width: 100px;
+}
+
+.leaderboard-tab.active {
+  background: #5865f2;
+}
+
+.leaderboard-row {
+  display: flex;
+  justify-content: space-between;
+  background: #292929;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 7px;
+}
+
+.reset-box {
+  margin-top: 10px;
+}
+
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  top: -20px;
+  z-index: 9999;
+  pointer-events: none;
+  animation: confettiFall 2.5s linear forwards;
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
   }
 
-  body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #111;
-    color: white;
-    display: flex;
-    justify-content: center;
-    min-height: 100vh;
-    padding: 30px 15px;
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
   }
+}
 
-  .container {
-    width: 100%;
-    max-width: 700px;
-    text-align: center;
-  }
-
-  h1 {
-    margin-bottom: 5px;
-  }
-
-  .subtitle {
-    color: #aaa;
-    margin-top: 0;
-  }
-
-  .stats {
-    display: flex;
-    justify-content: space-between;
-    background: #1c1c1c;
-    padding: 15px;
-    border-radius: 12px;
-    margin: 20px 0;
-  }
-
-  .stat {
-    flex: 1;
-  }
-
-  .stat-title {
-    color: #999;
-    font-size: 13px;
-  }
-
-  .stat-value {
-    font-size: 22px;
-    font-weight: bold;
-    margin-top: 4px;
-  }
-
-  .game-box {
-    background: #1c1c1c;
-    padding: 25px;
-    border-radius: 15px;
-  }
-
-  .word {
-    font-size: 36px;
-    font-weight: bold;
-    margin: 10px 0;
-  }
-
-  .arrow {
-    font-size: 28px;
-    color: #777;
-  }
-
-  input {
-    width: 100%;
-    padding: 14px;
-    margin-top: 15px;
-    border: none;
-    border-radius: 8px;
-    font-size: 18px;
-    background: #292929;
-    color: white;
-    outline: none;
-  }
-
-  input:focus {
-    outline: 2px solid #555;
-  }
-
-  button {
-    border: none;
-    border-radius: 8px;
-    padding: 12px 16px;
-    font-size: 15px;
-    cursor: pointer;
-    background: #333;
-    color: white;
-    margin: 6px 3px;
-  }
-
-  button:hover:not(:disabled) {
-    background: #444;
-  }
-
-  button:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-  }
-
-  .submit-button {
-    width: 100%;
-    background: #2563eb;
-    font-size: 17px;
-    margin-top: 10px;
-  }
-
-  .submit-button:hover:not(:disabled) {
-    background: #1d4ed8;
-  }
-
-  .action-buttons {
-    margin-top: 10px;
-  }
-
-  .message {
-    min-height: 25px;
-    margin-top: 15px;
-    color: #ddd;
-  }
-
-  .chain {
-    margin-top: 20px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-  }
-
-  .chain-word {
-    background: #292929;
-    padding: 8px 12px;
-    border-radius: 20px;
-  }
-
-  .chain-arrow {
-    color: #777;
-    padding: 8px 0;
-  }
-
-  .hidden {
-    display: none !important;
-  }
-
-  .word-list {
-    background: #252525;
-    border-radius: 10px;
-    padding: 15px;
-    margin-top: 15px;
-    color: #ddd;
-  }
-
-  .countdown {
-    margin-top: 20px;
-    color: #aaa;
-  }
-
-  .countdown-time {
-    font-size: 24px;
-    font-weight: bold;
-    color: white;
-    margin-top: 5px;
-  }
-
-  .efficiency {
-    margin-top: 10px;
-    color: #aaa;
-  }
-
-  .leaderboard {
-    margin-top: 30px;
-    background: #1c1c1c;
-    padding: 20px;
-    border-radius: 15px;
-  }
-
-  .leaderboard h2 {
-    margin-top: 0;
-  }
-
-  .leaderboard-row {
-    display: flex;
-    justify-content: space-between;
-    padding: 10px;
-    border-bottom: 1px solid #333;
-  }
-
-  .leaderboard-row:last-child {
-    border-bottom: none;
-  }
-
-  .account-button {
-    position: fixed;
-    top: 15px;
-    right: 15px;
-    background: #292929;
-  }
-
-  .modal {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.75);
-    display: none;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    z-index: 5000;
-  }
-
-  .modal-box {
-    width: 100%;
-    max-width: 400px;
-    background: #1c1c1c;
-    border-radius: 15px;
-    padding: 25px;
-  }
-
-  .modal-box input {
-    margin-top: 10px;
-  }
-
-  .form-button {
-    width: 100%;
-    margin-top: 10px;
-  }
-
-  .auth-message {
-    min-height: 22px;
-    margin-top: 12px;
-    color: #ccc;
-  }
-
-  .switch-auth {
-    margin-top: 15px;
-    color: #aaa;
-    cursor: pointer;
-  }
-
-  .switch-auth:hover {
-    color: white;
-  }
-
-  .forgot-password {
-    margin-top: 10px;
-    color: #aaa;
-    cursor: pointer;
-    font-size: 14px;
-  }
-
-  .forgot-password:hover {
-    color: white;
-  }
-
-  .reset-box {
-    margin-top: 10px;
-  }
-
-  /* CONFETTI */
-
-  .confetti {
-    position: fixed;
-    width: 10px;
-    height: 10px;
-    top: -20px;
-    z-index: 9999;
-    pointer-events: none;
-    animation: confettiFall 2.5s linear forwards;
-  }
-
-  @keyframes confettiFall {
-    0% {
-      transform: translateY(0) rotate(0deg);
-      opacity: 1;
-    }
-
-    100% {
-      transform: translateY(110vh) rotate(720deg);
-      opacity: 0;
-    }
-  }
 </style>
 </head>
 
 <body>
 
-<button class="account-button" id="accountButton">
+<button
+  class="account-button"
+  id="accountButton">
   Account
 </button>
 
@@ -309,202 +287,216 @@
 
   <h1>Daily Chain</h1>
 
-  <p class="subtitle">
+  <div class="subtitle">
     Connect words until you reach the target.
-  </p>
-
-  <div class="stats">
-
-    <div class="stat">
-      <div class="stat-title">Score</div>
-      <div class="stat-value" id="scoreElement">0</div>
-    </div>
-
-    <div class="stat">
-      <div class="stat-title">Current</div>
-      <div class="stat-value" id="currentWordElement">---</div>
-    </div>
-
-    <div class="stat">
-      <div class="stat-title">Target</div>
-      <div class="stat-value" id="targetWordElement">---</div>
-    </div>
-
   </div>
 
-  <div class="game-box">
+  <div id="countdown">
+    Next challenge: 00:00:00
+  </div>
 
-    <div class="word" id="startWordElement">
-      ---
+  <div class="card">
+
+    <div>
+      Start
+    </div>
+
+    <div
+      class="word"
+      id="startWord">
     </div>
 
     <div class="arrow">
       ↓
     </div>
 
-    <div class="word" id="targetDisplayElement">
-      ---
+    <div>
+      Target
+    </div>
+
+    <div
+      class="word target"
+      id="targetWord">
+    </div>
+
+    <div
+      class="score"
+      id="score">
+      Score: 0
     </div>
 
     <input
       id="wordInput"
       type="text"
+      name="word-chain-input"
       autocomplete="off"
+      autocapitalize="none"
+      spellcheck="true"
+      inputmode="text"
       placeholder="Enter the next word..."
     >
 
     <button
-      class="submit-button"
-      id="submitButton"
-    >
+      class="main-button"
+      id="submitButton">
       Submit
     </button>
 
-    <div class="action-buttons">
+    <div class="secondary-buttons">
 
       <button id="hintButton">
         Hint (-15)
-      </button>
-
-      <button id="redoButton" disabled>
-        Redo (-10)
       </button>
 
       <button id="wordsButton">
         Show Words (-5)
       </button>
 
+      <button id="redoButton">
+        Redo (-10)
+      </button>
+
     </div>
 
     <div
       class="message"
-      id="messageElement"
-    ></div>
-
-    <div
-      class="efficiency"
-      id="efficiencyElement"
-    >
-      Efficiency: —
+      id="message">
     </div>
 
     <div
       class="word-list hidden"
-      id="wordListElement"
-    ></div>
+      id="wordList">
+    </div>
 
     <div
       class="chain"
-      id="chainElement"
-    ></div>
+      id="chain">
+    </div>
 
-  </div>
+    <div class="stats">
 
-  <div class="countdown">
+      <span id="efficiency">
+        Efficiency: —
+      </span>
 
-    Next challenge in:
+      <span id="moves">
+        Moves: 0
+      </span>
 
-    <div
-      class="countdown-time"
-      id="countdownElement"
-    >
-      00:00:00
     </div>
 
   </div>
 
-  <div class="leaderboard">
+  <div class="card">
 
     <h2>Leaderboard</h2>
 
-    <div id="leaderboardElement">
-      Loading...
+    <div class="leaderboard-tabs">
+
+      <button
+        class="leaderboard-tab active"
+        data-period="today">
+        Today
+      </button>
+
+      <button
+        class="leaderboard-tab"
+        data-period="week">
+        This Week
+      </button>
+
+      <button
+        class="leaderboard-tab"
+        data-period="month">
+        This Month
+      </button>
+
+      <button
+        class="leaderboard-tab"
+        data-period="all">
+        All Time
+      </button>
+
+    </div>
+
+    <div id="leaderboard">
+      Loading leaderboard...
     </div>
 
   </div>
 
 </div>
 
-
 <!-- ACCOUNT MODAL -->
 
 <div
   class="modal"
-  id="accountModal"
->
+  id="accountModal">
 
   <div class="modal-box">
 
     <div id="normalAuth">
 
       <h2 id="authTitle">
-        Sign In
+        Account
       </h2>
 
       <p id="authDescription">
-        Sign in to save your leaderboard score.
+        Sign in or create an account.
       </p>
 
       <input
         id="usernameInput"
         type="text"
-        placeholder="Username"
-      >
+        autocomplete="off"
+        placeholder="Username">
 
       <input
         id="emailInput"
         type="email"
-        placeholder="Email"
-      >
+        autocomplete="email"
+        placeholder="Email">
 
       <input
         id="passwordInput"
         type="password"
-        placeholder="Password"
-      >
+        autocomplete="current-password"
+        placeholder="Password">
 
       <button
         class="form-button"
-        id="authButton"
-      >
+        id="loginButton">
         Sign In
       </button>
 
       <button
         class="form-button"
-        id="signUpButton"
-      >
+        id="signupButton">
         Create Account
       </button>
 
-      <div
-        class="forgot-password"
-        id="forgotPasswordButton"
-      >
-        Forgot password?
-      </div>
+      <button
+        class="form-button"
+        id="forgotPasswordButton">
+        Forgot Password
+      </button>
 
-      <div
-        class="switch-auth"
-        id="switchAuthButton"
-      >
-        Need an account? Sign up
-      </div>
+      <button
+        class="form-button close-button"
+        id="closeAccountButton">
+        Close
+      </button>
 
       <div
         class="auth-message"
-        id="authMessage"
-      ></div>
+        id="authMessage">
+      </div>
 
     </div>
 
-
-    <!-- PASSWORD RESET -->
-
     <div
       id="resetPasswordContainer"
-      class="hidden reset-box"
-    >
+      class="hidden reset-box">
 
       <h2>
         Reset Password
@@ -517,20 +509,19 @@
       <input
         id="newPasswordInput"
         type="password"
-        placeholder="New password"
-      >
+        autocomplete="new-password"
+        placeholder="New password">
 
       <button
         class="form-button"
-        id="resetPasswordButton"
-      >
+        id="resetPasswordButton">
         Set New Password
       </button>
 
       <div
         class="auth-message"
-        id="resetMessage"
-      ></div>
+        id="resetMessage">
+      </div>
 
     </div>
 
@@ -538,40 +529,34 @@
 
 </div>
 
-
 <script>
+
+/* =========================
+   SUPABASE
+========================= */
 
 const SUPABASE_URL =
   "https://jfaxwvxuogccloimwwgx.supabase.co";
 
-const SUPABASE_ANON_KEY =
+const SUPABASE_KEY =
   "sb_publishable_P7ne8ggmrjJSynGFOgBkQQ_39yCpqrU";
 
 const supabaseClient =
   supabase.createClient(
     SUPABASE_URL,
-    SUPABASE_ANON_KEY
+    SUPABASE_KEY
   );
 
 
-// -----------------------------
-// DOM
-// -----------------------------
-
-const scoreElement =
-  document.getElementById("scoreElement");
-
-const currentWordElement =
-  document.getElementById("currentWordElement");
-
-const targetWordElement =
-  document.getElementById("targetWordElement");
+/* =========================
+   DOM
+========================= */
 
 const startWordElement =
-  document.getElementById("startWordElement");
+  document.getElementById("startWord");
 
-const targetDisplayElement =
-  document.getElementById("targetDisplayElement");
+const targetWordElement =
+  document.getElementById("targetWord");
 
 const wordInput =
   document.getElementById("wordInput");
@@ -582,47 +567,41 @@ const submitButton =
 const hintButton =
   document.getElementById("hintButton");
 
-const redoButton =
-  document.getElementById("redoButton");
-
 const wordsButton =
   document.getElementById("wordsButton");
 
+const redoButton =
+  document.getElementById("redoButton");
+
+const scoreElement =
+  document.getElementById("score");
+
 const messageElement =
-  document.getElementById("messageElement");
+  document.getElementById("message");
 
 const chainElement =
-  document.getElementById("chainElement");
-
-const wordListElement =
-  document.getElementById("wordListElement");
+  document.getElementById("chain");
 
 const efficiencyElement =
-  document.getElementById("efficiencyElement");
+  document.getElementById("efficiency");
+
+const movesElement =
+  document.getElementById("moves");
 
 const countdownElement =
-  document.getElementById("countdownElement");
+  document.getElementById("countdown");
+
+const wordListElement =
+  document.getElementById("wordList");
 
 const leaderboardElement =
-  document.getElementById("leaderboardElement");
+  document.getElementById("leaderboard");
 
 const accountButton =
   document.getElementById("accountButton");
 
 const accountModal =
   document.getElementById("accountModal");
-
-const normalAuth =
-  document.getElementById("normalAuth");
-
-const resetPasswordContainer =
-  document.getElementById("resetPasswordContainer");
-
-const authTitle =
-  document.getElementById("authTitle");
-
-const authDescription =
-  document.getElementById("authDescription");
 
 const usernameInput =
   document.getElementById("usernameInput");
@@ -633,565 +612,391 @@ const emailInput =
 const passwordInput =
   document.getElementById("passwordInput");
 
-const authButton =
-  document.getElementById("authButton");
+const loginButton =
+  document.getElementById("loginButton");
 
-const signUpButton =
-  document.getElementById("signUpButton");
+const signupButton =
+  document.getElementById("signupButton");
 
 const forgotPasswordButton =
   document.getElementById("forgotPasswordButton");
 
-const switchAuthButton =
-  document.getElementById("switchAuthButton");
+const closeAccountButton =
+  document.getElementById("closeAccountButton");
 
 const authMessage =
   document.getElementById("authMessage");
 
+const normalAuth =
+  document.getElementById("normalAuth");
+
+const resetPasswordContainer =
+  document.getElementById(
+    "resetPasswordContainer"
+  );
+
+const authTitle =
+  document.getElementById("authTitle");
+
+const authDescription =
+  document.getElementById(
+    "authDescription"
+  );
+
 const newPasswordInput =
-  document.getElementById("newPasswordInput");
+  document.getElementById(
+    "newPasswordInput"
+  );
 
 const resetPasswordButton =
-  document.getElementById("resetPasswordButton");
+  document.getElementById(
+    "resetPasswordButton"
+  );
 
 const resetMessage =
-  document.getElementById("resetMessage");
+  document.getElementById(
+    "resetMessage"
+  );
 
 
-// -----------------------------
-// WORD CONNECTIONS
-// -----------------------------
+/* =========================
+   WORD CONNECTIONS
+========================= */
 
 const wordConnections = {
 
   fire: [
-    "hydrant",
-    "truck",
-    "fighter",
-    "alarm",
-    "station",
-    "place",
-    "escape",
-    "drill"
+    "hydrant","truck","fighter","alarm",
+    "station","place","escape","drill"
   ],
 
   hydrant: [
-    "water",
-    "head",
-    "cap"
+    "water","head","cap"
   ],
 
   water: [
-    "bottle",
-    "fall",
-    "melon",
-    "park",
-    "proof",
-    "slide",
-    "way"
+    "bottle","fall","melon","park",
+    "proof","slide","way"
   ],
 
   bottle: [
-    "cap",
-    "neck",
-    "water",
-    "rocket"
+    "cap","neck","water","rocket"
   ],
 
   cap: [
-    "stone",
-    "sleeve"
+    "stone","sleeve"
   ],
 
   truck: [
-    "driver",
-    "stop",
-    "bed",
-    "load",
-    "yard",
-    "station",
-    "route"
+    "driver","stop","bed","load",
+    "yard","station","route"
   ],
 
   driver: [
-    "seat",
-    "license",
-    "school",
-    "door"
+    "seat","license","school","door"
   ],
 
   school: [
-    "bus",
-    "house",
-    "yard",
-    "work",
-    "book",
-    "room",
-    "year"
+    "bus","house","yard","work",
+    "book","room","year"
   ],
 
   bus: [
-    "stop",
-    "driver",
-    "station",
-    "route",
-    "ride"
+    "stop","driver","station","route","ride"
   ],
 
   stop: [
-    "sign",
-    "light",
-    "watch",
-    "button",
-    "gap"
+    "sign","light","watch","button","gap"
   ],
 
   sign: [
-    "post",
-    "language",
-    "board",
-    "off",
-    "up"
+    "post","language","board","off","up"
   ],
 
   book: [
-    "store",
-    "case",
-    "club",
-    "cover",
-    "mark",
-    "shelf",
-    "worm"
+    "store","case","club","cover",
+    "mark","shelf","worm"
   ],
 
   store: [
-    "front",
-    "house",
-    "room",
-    "keeper",
-    "manager"
+    "front","house","room",
+    "keeper","manager"
   ],
 
   house: [
-    "plant",
-    "work",
-    "fly",
-    "party"
+    "plant","work","fly","party"
   ],
 
   plant: [
-    "food",
-    "pot",
-    "life",
-    "stand",
-    "house"
+    "food","pot","life","stand","house"
   ],
 
   food: [
-    "truck",
-    "court",
-    "chain",
-    "fight",
-    "bank",
-    "store",
-    "box"
+    "truck","court","chain",
+    "fight","bank","store","box"
   ],
 
   box: [
-    "office",
-    "car",
-    "truck",
-    "spring",
-    "score",
-    "top"
+    "office","car","truck",
+    "spring","score","top"
   ],
 
   office: [
-    "chair",
-    "desk",
-    "work",
-    "building",
-    "space"
+    "chair","desk","work",
+    "building","space"
   ],
 
   chair: [
-    "lift",
-    "man",
-    "back",
-    "leg",
-    "wheel"
+    "lift","man","back","leg","wheel"
   ],
 
   wheel: [
-    "chair",
-    "barrow",
-    "house",
-    "base"
+    "chair","barrow","house","base"
   ],
 
   space: [
-    "bar",
-    "ship",
-    "station",
-    "suit",
-    "time"
+    "bar","ship","station",
+    "suit","time"
   ],
 
   ship: [
-    "yard",
-    "wreck",
-    "mate",
-    "shape"
+    "yard","wreck","mate","shape"
   ],
 
   yard: [
-    "stick",
-    "sale",
-    "work",
-    "house",
-    "bird"
+    "stick","sale","work",
+    "house","bird"
   ],
 
   bird: [
-    "house",
-    "bath",
-    "cage",
-    "seed",
-    "watch"
+    "house","bath","cage",
+    "seed","watch"
   ],
 
   party: [
-    "hat",
-    "time",
-    "animal",
-    "bus",
-    "line"
+    "hat","time","animal",
+    "bus","line"
   ],
 
   time: [
-    "line",
-    "zone",
-    "piece",
-    "machine",
-    "table",
-    "travel"
+    "line","zone","piece",
+    "machine","table","travel"
   ],
 
   line: [
-    "back",
-    "up",
-    "down",
-    "man",
-    "work",
-    "break",
-    "side"
+    "back","up","down",
+    "man","work","break","side"
   ],
 
   back: [
-    "pack",
-    "yard",
-    "ground",
-    "door",
-    "bone",
-    "seat"
+    "pack","yard","ground",
+    "door","bone","seat"
   ],
 
   door: [
-    "bell",
-    "knob",
-    "way",
-    "step",
-    "frame"
+    "bell","knob","way",
+    "step","frame"
   ],
 
   bell: [
-    "tower",
-    "boy",
-    "pepper",
-    "curve"
+    "tower","boy","pepper","curve"
   ],
 
   pepper: [
-    "spray",
-    "corn",
-    "mint"
+    "spray","corn","mint"
   ],
 
   corn: [
-    "bread",
-    "field",
-    "dog",
-    "flake",
-    "meal"
+    "bread","field","dog",
+    "flake","meal"
   ],
 
   bread: [
-    "box",
-    "crumb",
-    "stick",
-    "winner",
-    "basket"
+    "box","crumb","stick",
+    "winner","basket"
   ],
 
   basket: [
-    "ball",
-    "case",
-    "weave",
-    "handle"
+    "ball","case","weave","handle"
   ],
 
   ball: [
-    "game",
-    "park",
-    "room",
-    "point",
-    "player",
-    "field"
+    "game","park","room",
+    "point","player","field"
   ],
 
   game: [
-    "room",
-    "plan",
-    "board",
-    "over",
-    "time",
-    "play"
+    "room","plan","board",
+    "over","time","play"
   ],
 
   room: [
-    "mate",
-    "service",
-    "temperature",
-    "tone",
-    "number"
+    "mate","service",
+    "temperature","tone","number"
   ],
 
   temperature: [
-    "check",
-    "control",
-    "gauge",
-    "change"
+    "check","control",
+    "gauge","change"
   ],
 
   check: [
-    "book",
-    "point",
-    "mate",
-    "mark",
-    "list",
-    "out"
+    "book","point","mate",
+    "mark","list","out"
   ],
 
   list: [
-    "maker",
-    "price",
-    "item",
-    "box",
-    "number"
+    "maker","price","item",
+    "box","number"
   ],
 
   number: [
-    "one",
-    "two",
-    "line",
-    "plate",
-    "game"
+    "one","two","line",
+    "plate","game"
   ],
 
   plate: [
-    "glass",
-    "number",
-    "holder",
-    "armor",
-    "tectonics"
+    "glass","number","holder",
+    "armor","tectonics"
   ],
 
   glass: [
-    "house",
-    "door",
-    "window",
-    "bottle",
-    "eye"
+    "house","door","window",
+    "bottle","eye"
   ],
 
   window: [
-    "seat",
-    "pane",
-    "frame",
-    "shop",
-    "screen"
+    "seat","pane","frame",
+    "shop","screen"
   ],
 
   screen: [
-    "door",
-    "time",
-    "play",
-    "shot",
-    "name"
+    "door","time","play",
+    "shot","name"
   ],
 
   shot: [
-    "glass",
-    "clock",
-    "put",
-    "down"
+    "glass","clock","put","down"
   ],
 
   clock: [
-    "tower",
-    "work",
-    "wise",
-    "face",
-    "hand"
+    "tower","work","wise",
+    "face","hand"
   ],
 
   hand: [
-    "bag",
-    "shake",
-    "book",
-    "writing",
-    "stand"
+    "bag","shake","book",
+    "writing","stand"
   ],
 
   bag: [
-    "pipe",
-    "man",
-    "pack",
-    "lady",
-    "boy"
+    "pipe","man","pack",
+    "lady","boy"
   ],
 
   man: [
-    "hole",
-    "power",
-    "made",
-    "kind"
+    "hole","power","made","kind"
   ],
 
   power: [
-    "plant",
-    "house",
-    "line",
-    "ball",
-    "button"
+    "plant","house","line",
+    "ball","button"
   ],
 
   button: [
-    "down",
-    "up",
-    "hole",
-    "press"
+    "down","up","hole","press"
   ],
 
   press: [
-    "box",
-    "conference",
-    "room",
-    "release"
+    "box","conference",
+    "room","release"
   ],
 
   conference: [
-    "room",
-    "call",
-    "table",
-    "center"
+    "room","call","table","center"
   ],
 
   center: [
-    "piece",
-    "field",
-    "stage",
-    "point",
-    "fold"
+    "piece","field","stage",
+    "point","fold"
   ],
 
   field: [
-    "trip",
-    "goal",
-    "work",
-    "house",
-    "stone"
+    "trip","goal","work",
+    "house","stone"
   ],
 
   stone: [
-    "wall",
-    "house",
-    "cold",
-    "age",
-    "fruit"
+    "wall","house","cold",
+    "age","fruit"
   ],
 
   wall: [
-    "paper",
-    "street",
-    "flower",
-    "clock",
-    "side"
+    "paper","street","flower",
+    "clock","side"
   ],
 
   paper: [
-    "clip",
-    "work",
-    "back",
-    "boy",
-    "plane",
-    "weight"
+    "clip","work","back",
+    "boy","plane","weight"
   ],
 
   clip: [
-    "board",
-    "art",
-    "show"
+    "board","art","show"
   ],
 
   board: [
-    "game",
-    "room",
-    "walk",
-    "member",
-    "house"
+    "game","room","walk",
+    "member","house"
   ],
 
   walk: [
-    "way",
-    "man",
-    "out",
-    "over",
-    "through"
+    "way","man","out",
+    "over","through"
   ],
 
   way: [
-    "point",
-    "side",
-    "back",
-    "home",
-    "out"
+    "point","side","back",
+    "home","out"
   ],
 
   home: [
-    "work",
-    "run",
-    "land",
-    "town",
-    "page"
+    "work","run","land",
+    "town","page"
   ],
 
   run: [
-    "way",
-    "time",
-    "out"
+    "way","time","out"
   ]
 
 };
 
 
-// -----------------------------
-// DAILY RANDOMIZER
-// -----------------------------
+/* =========================
+   GAME STATE
+========================= */
+
+let score = 0;
+
+let currentWord = "";
+
+let chain = [];
+
+let gameWon = false;
+
+let impossible = false;
+
+let challenge;
+
+
+/* =========================
+   DAILY CHALLENGE
+========================= */
 
 function getDayKey() {
 
-  const now = new Date();
+  const now =
+    new Date();
 
   return (
     now.getUTCFullYear() +
@@ -1200,17 +1005,18 @@ function getDayKey() {
     "-" +
     now.getUTCDate()
   );
-
 }
 
 
 function seededRandom(seed) {
 
-  let value = seed >>> 0;
+  let value =
+    seed >>> 0;
 
   return function () {
 
-    value += 0x6D2B79F5;
+    value +=
+      0x6D2B79F5;
 
     let t = value;
 
@@ -1220,14 +1026,16 @@ function seededRandom(seed) {
         t | 1
       );
 
-    t ^= t +
+    t ^=
+      t +
       Math.imul(
         t ^ (t >>> 7),
         t | 61
       );
 
     return (
-      (t ^ (t >>> 14)) >>> 0
+      (t ^ (t >>> 14))
+      >>> 0
     ) / 4294967296;
 
   };
@@ -1237,9 +1045,11 @@ function seededRandom(seed) {
 
 function getDaySeed() {
 
-  const key = getDayKey();
+  const key =
+    getDayKey();
 
-  let hash = 2166136261;
+  let hash =
+    2166136261;
 
   for (
     let i = 0;
@@ -1247,7 +1057,8 @@ function getDaySeed() {
     i++
   ) {
 
-    hash ^= key.charCodeAt(i);
+    hash ^=
+      key.charCodeAt(i);
 
     hash =
       Math.imul(
@@ -1265,10 +1076,14 @@ function getDaySeed() {
 function makeDailyChallenge() {
 
   const random =
-    seededRandom(getDaySeed());
+    seededRandom(
+      getDaySeed()
+    );
 
   const words =
-    Object.keys(wordConnections);
+    Object.keys(
+      wordConnections
+    );
 
   const candidates =
     words.filter(
@@ -1291,9 +1106,11 @@ function makeDailyChallenge() {
         )
       ];
 
-    let current = start;
+    let current =
+      start;
 
-    let path = [start];
+    let path =
+      [start];
 
     const desiredLength =
       5 +
@@ -1308,11 +1125,13 @@ function makeDailyChallenge() {
     ) {
 
       const options =
-        (wordConnections[current] || [])
-          .filter(
-            word =>
-              !path.includes(word)
-          );
+        (
+          wordConnections[current] ||
+          []
+        ).filter(
+          word =>
+            !path.includes(word)
+        );
 
       if (
         options.length === 0
@@ -1330,8 +1149,8 @@ function makeDailyChallenge() {
 
       path.push(next);
 
-      current = next;
-
+      current =
+        next;
     }
 
     if (
@@ -1344,10 +1163,13 @@ function makeDailyChallenge() {
       path[path.length - 1];
 
     const directConnections =
-      wordConnections[start] || [];
+      wordConnections[start] ||
+      [];
 
     if (
-      directConnections.includes(target)
+      directConnections.includes(
+        target
+      )
     ) {
       continue;
     }
@@ -1373,39 +1195,17 @@ function makeDailyChallenge() {
 }
 
 
-// -----------------------------
-// GAME STATE
-// -----------------------------
-
-const challenge =
-  makeDailyChallenge();
-
-let currentWord =
-  challenge.start;
-
-let chain = [
-  challenge.start
-];
-
-let score = 0;
-
-let gameWon = false;
-
-let impossible = false;
-
-
-// -----------------------------
-// PATHFINDING
-// -----------------------------
+/* =========================
+   PATHFINDING
+========================= */
 
 function findPathTo(
   start,
   target
 ) {
 
-  const queue = [
-    [start]
-  ];
+  const queue =
+    [[start]];
 
   const visited =
     new Set([start]);
@@ -1418,7 +1218,9 @@ function findPathTo(
       queue.shift();
 
     const last =
-      path[path.length - 1];
+      path[
+        path.length - 1
+      ];
 
     if (
       last === target
@@ -1427,7 +1229,8 @@ function findPathTo(
     }
 
     const nextWords =
-      wordConnections[last] || [];
+      wordConnections[last] ||
+      [];
 
     for (
       const next of nextWords
@@ -1455,64 +1258,45 @@ function findPathTo(
 }
 
 
-// -----------------------------
-// DISPLAY
-// -----------------------------
+/* =========================
+   DISPLAY
+========================= */
 
 function updateGameDisplay() {
-
-  scoreElement.textContent =
-    score;
-
-  currentWordElement.textContent =
-    currentWord;
-
-  targetWordElement.textContent =
-    challenge.target;
 
   startWordElement.textContent =
     challenge.start;
 
-  targetDisplayElement.textContent =
+  targetWordElement.textContent =
     challenge.target;
 
-  chainElement.innerHTML = "";
+  scoreElement.textContent =
+    "Score: " + score;
+
+  movesElement.textContent =
+    "Moves: " +
+    (chain.length - 1);
+
+  chainElement.innerHTML =
+    "";
 
   chain.forEach(
-    (word, index) => {
+    word => {
 
-      const wordElement =
-        document.createElement("span");
+      const element =
+        document.createElement(
+          "span"
+        );
 
-      wordElement.className =
+      element.className =
         "chain-word";
 
-      wordElement.textContent =
+      element.textContent =
         word;
 
       chainElement.appendChild(
-        wordElement
+        element
       );
-
-      if (
-        index <
-        chain.length - 1
-      ) {
-
-        const arrow =
-          document.createElement("span");
-
-        arrow.className =
-          "chain-arrow";
-
-        arrow.textContent =
-          "→";
-
-        chainElement.appendChild(
-          arrow
-        );
-
-      }
 
     }
   );
@@ -1520,14 +1304,6 @@ function updateGameDisplay() {
   redoButton.disabled =
     gameWon ||
     chain.length <= 1;
-
-  submitButton.disabled =
-    gameWon ||
-    impossible;
-
-  wordInput.disabled =
-    gameWon ||
-    impossible;
 
   hintButton.disabled =
     gameWon ||
@@ -1537,14 +1313,22 @@ function updateGameDisplay() {
     gameWon ||
     impossible;
 
+  submitButton.disabled =
+    gameWon ||
+    impossible;
+
+  wordInput.disabled =
+    gameWon ||
+    impossible;
+
   updateEfficiency();
 
 }
 
 
-// -----------------------------
-// EFFICIENCY
-// -----------------------------
+/* =========================
+   EFFICIENCY
+========================= */
 
 function updateEfficiency() {
 
@@ -1560,7 +1344,6 @@ function updateEfficiency() {
       "Efficiency: —";
 
     return;
-
   }
 
   const idealMoves =
@@ -1588,9 +1371,9 @@ function updateEfficiency() {
 }
 
 
-// -----------------------------
-// IMPOSSIBLE CHECK
-// -----------------------------
+/* =========================
+   IMPOSSIBLE CHECK
+========================= */
 
 function checkImpossible() {
 
@@ -1618,73 +1401,9 @@ function checkImpossible() {
 }
 
 
-// -----------------------------
-// CONFETTI
-// -----------------------------
-
-function launchConfetti() {
-
-  const pieces = 100;
-
-  for (
-    let i = 0;
-    i < pieces;
-    i++
-  ) {
-
-    const confetti =
-      document.createElement("div");
-
-    confetti.className =
-      "confetti";
-
-    confetti.style.left =
-      Math.random() * 100 +
-      "vw";
-
-    const colors = [
-      "#ff3b30",
-      "#ffcc00",
-      "#34c759",
-      "#007aff",
-      "#af52de",
-      "#ff2d55"
-    ];
-
-    confetti.style.backgroundColor =
-      colors[
-        Math.floor(
-          Math.random() *
-          colors.length
-        )
-      ];
-
-    confetti.style.animationDelay =
-      Math.random() * 0.8 +
-      "s";
-
-    confetti.style.transform =
-      `rotate(${Math.random() * 360}deg)`;
-
-    document.body.appendChild(
-      confetti
-    );
-
-    setTimeout(
-      () => {
-        confetti.remove();
-      },
-      3500
-    );
-
-  }
-
-}
-
-
-// -----------------------------
-// SUBMIT WORD
-// -----------------------------
+/* =========================
+   SUBMIT WORD
+========================= */
 
 async function submitWord() {
 
@@ -1707,10 +1426,13 @@ async function submitWord() {
     return;
   }
 
-  wordInput.value = "";
+  wordInput.value =
+    "";
 
   if (
-    chain.includes(nextWord)
+    chain.includes(
+      nextWord
+    )
   ) {
 
     messageElement.textContent =
@@ -1721,11 +1443,15 @@ async function submitWord() {
   }
 
   const possibleWords =
-    wordConnections[currentWord];
+    wordConnections[
+      currentWord
+    ];
 
   if (
     possibleWords &&
-    possibleWords.includes(nextWord)
+    possibleWords.includes(
+      nextWord
+    )
   ) {
 
     currentWord =
@@ -1766,7 +1492,6 @@ async function submitWord() {
 
       gameWon = true;
 
-      // 🎉 CONFETTI
       launchConfetti();
 
       const bestPath =
@@ -1775,7 +1500,8 @@ async function submitWord() {
           challenge.target
         );
 
-      let efficiencyBonus = 0;
+      let efficiencyBonus =
+        0;
 
       if (bestPath) {
 
@@ -1824,35 +1550,9 @@ async function submitWord() {
 }
 
 
-// -----------------------------
-// ENTER KEY
-// -----------------------------
-
-wordInput.addEventListener(
-  "keydown",
-  event => {
-
-    if (
-      event.key === "Enter"
-    ) {
-
-      submitWord();
-
-    }
-
-  }
-);
-
-
-submitButton.addEventListener(
-  "click",
-  submitWord
-);
-
-
-// -----------------------------
-// HINT
-// -----------------------------
+/* =========================
+   HINT
+========================= */
 
 hintButton.addEventListener(
   "click",
@@ -1901,9 +1601,9 @@ hintButton.addEventListener(
 );
 
 
-// -----------------------------
-// SHOW WORDS
-// -----------------------------
+/* =========================
+   SHOW WORDS
+========================= */
 
 wordsButton.addEventListener(
   "click",
@@ -1917,8 +1617,9 @@ wordsButton.addEventListener(
     }
 
     const words =
-      wordConnections[currentWord] ||
-      [];
+      wordConnections[
+        currentWord
+      ] || [];
 
     if (
       words.length === 0
@@ -1950,7 +1651,9 @@ wordsButton.addEventListener(
 
     wordListElement.innerHTML =
       `Words after <b>${currentWord}</b>:<br><br>` +
-      words.join(" • ");
+      words.join(
+        " • "
+      );
 
     messageElement.textContent =
       "📖 Words revealed. -5";
@@ -1961,9 +1664,9 @@ wordsButton.addEventListener(
 );
 
 
-// -----------------------------
-// REDO
-// -----------------------------
+/* =========================
+   REDO
+========================= */
 
 redoButton.addEventListener(
   "click",
@@ -1989,7 +1692,8 @@ redoButton.addEventListener(
         score - 10
       );
 
-    impossible = false;
+    impossible =
+      false;
 
     messageElement.textContent =
       "↩️ Redid your last move. -10";
@@ -2006,9 +1710,34 @@ redoButton.addEventListener(
 );
 
 
-// -----------------------------
-// COUNTDOWN
-// -----------------------------
+/* =========================
+   ENTER KEY
+========================= */
+
+wordInput.addEventListener(
+  "keydown",
+  event => {
+
+    if (
+      event.key === "Enter"
+    ) {
+
+      submitWord();
+
+    }
+
+  }
+);
+
+submitButton.addEventListener(
+  "click",
+  submitWord
+);
+
+
+/* =========================
+   COUNTDOWN
+========================= */
 
 function updateCountdown() {
 
@@ -2049,11 +1778,21 @@ function updateCountdown() {
     totalSeconds % 60;
 
   countdownElement.textContent =
-    String(hours).padStart(2, "0") +
+    "Next challenge: " +
+    String(hours).padStart(
+      2,
+      "0"
+    ) +
     ":" +
-    String(minutes).padStart(2, "0") +
+    String(minutes).padStart(
+      2,
+      "0"
+    ) +
     ":" +
-    String(seconds).padStart(2, "0");
+    String(seconds).padStart(
+      2,
+      "0"
+    );
 
 }
 
@@ -2065,112 +1804,484 @@ setInterval(
 );
 
 
-// -----------------------------
-// ACCOUNT
-// -----------------------------
+/* =========================
+   CONFETTI
+========================= */
 
-let authMode = "signin";
+function launchConfetti() {
 
+  const pieces =
+    100;
 
-function showSignIn() {
+  const colors = [
+    "#ff3b30",
+    "#ffcc00",
+    "#34c759",
+    "#007aff",
+    "#af52de",
+    "#ff2d55"
+  ];
 
-  authMode = "signin";
+  for (
+    let i = 0;
+    i < pieces;
+    i++
+  ) {
 
-  normalAuth.classList.remove(
-    "hidden"
-  );
+    const confetti =
+      document.createElement(
+        "div"
+      );
 
-  resetPasswordContainer.classList.add(
-    "hidden"
-  );
+    confetti.className =
+      "confetti";
 
-  authTitle.textContent =
-    "Sign In";
+    confetti.style.left =
+      Math.random() *
+      100 +
+      "vw";
 
-  authDescription.textContent =
-    "Sign in to save your leaderboard score.";
+    confetti.style.backgroundColor =
+      colors[
+        Math.floor(
+          Math.random() *
+          colors.length
+        )
+      ];
 
-  authButton.textContent =
-    "Sign In";
+    confetti.style.animationDelay =
+      Math.random() *
+      0.8 +
+      "s";
 
-  signUpButton.classList.remove(
-    "hidden"
-  );
+    confetti.style.transform =
+      `rotate(${Math.random() * 360}deg)`;
 
-  switchAuthButton.textContent =
-    "Need an account? Sign up";
+    document.body.appendChild(
+      confetti
+    );
 
-  authMessage.textContent =
-    "";
+    setTimeout(
+      () => {
+        confetti.remove();
+      },
+      3500
+    );
 
-}
-
-
-function showSignUp() {
-
-  authMode = "signup";
-
-  normalAuth.classList.remove(
-    "hidden"
-  );
-
-  resetPasswordContainer.classList.add(
-    "hidden"
-  );
-
-  authTitle.textContent =
-    "Create Account";
-
-  authDescription.textContent =
-    "Create an account to appear on the leaderboard.";
-
-  authButton.textContent =
-    "Create Account";
-
-  signUpButton.classList.add(
-    "hidden"
-  );
-
-  switchAuthButton.textContent =
-    "Already have an account? Sign in";
-
-  authMessage.textContent =
-    "";
+  }
 
 }
 
 
-function showPasswordReset() {
+/* =========================
+   LEADERBOARD
+========================= */
 
-  normalAuth.classList.add(
-    "hidden"
+async function loadLeaderboard(
+  period = "today"
+) {
+
+  const {
+    data,
+    error
+  } =
+    await supabaseClient
+      .from("score_history")
+      .select(`
+        user_id,
+        score,
+        played_at,
+        profiles(username)
+      `);
+
+  if (error) {
+
+    leaderboardElement.textContent =
+      "Could not load leaderboard: " +
+      error.message;
+
+    console.error(
+      "Leaderboard error:",
+      error
+    );
+
+    return;
+
+  }
+
+  const now =
+    new Date();
+
+  let startTime =
+    null;
+
+  if (
+    period === "today"
+  ) {
+
+    startTime =
+      new Date(
+        Date.UTC(
+          now.getUTCFullYear(),
+          now.getUTCMonth(),
+          now.getUTCDate()
+        )
+      );
+
+  }
+
+  else if (
+    period === "week"
+  ) {
+
+    startTime =
+      new Date(
+        Date.UTC(
+          now.getUTCFullYear(),
+          now.getUTCMonth(),
+          now.getUTCDate()
+        )
+      );
+
+    const day =
+      startTime.getUTCDay();
+
+    startTime.setUTCDate(
+      startTime.getUTCDate() -
+      day
+    );
+
+  }
+
+  else if (
+    period === "month"
+  ) {
+
+    startTime =
+      new Date(
+        Date.UTC(
+          now.getUTCFullYear(),
+          now.getUTCMonth(),
+          1
+        )
+      );
+
+  }
+
+  const totals = {};
+
+  data.forEach(
+    row => {
+
+      const playedAt =
+        new Date(
+          row.played_at
+        );
+
+      if (
+        startTime &&
+        playedAt <
+        startTime
+      ) {
+
+        return;
+
+      }
+
+      const username =
+        row.profiles?.username ||
+        "Unknown";
+
+      if (
+        !totals[
+          row.user_id
+        ]
+      ) {
+
+        totals[
+          row.user_id
+        ] = {
+          username:
+            username,
+          score: 0
+        };
+
+      }
+
+      totals[
+        row.user_id
+      ].score +=
+        row.score;
+
+    }
   );
 
-  resetPasswordContainer.classList.remove(
-    "hidden"
+  const leaderboard =
+    Object.values(
+      totals
+    )
+      .sort(
+        (a, b) =>
+          b.score -
+          a.score
+      )
+      .slice(
+        0,
+        10
+      );
+
+  if (
+    leaderboard.length === 0
+  ) {
+
+    leaderboardElement.textContent =
+      "No scores yet.";
+
+    return;
+
+  }
+
+  leaderboardElement.innerHTML =
+    "";
+
+  leaderboard.forEach(
+    (player, index) => {
+
+      const row =
+        document.createElement(
+          "div"
+        );
+
+      row.className =
+        "leaderboard-row";
+
+      row.innerHTML =
+        `<span>#${index + 1} ${player.username}</span>
+         <span>${player.score}</span>`;
+
+      leaderboardElement.appendChild(
+        row
+      );
+
+    }
   );
-
-  authTitle.textContent =
-    "Reset Password";
-
-  authDescription.textContent =
-    "";
-
-  resetMessage.textContent =
-    "";
-
-  newPasswordInput.value =
-    "";
-
-  accountModal.style.display =
-    "flex";
 
 }
 
 
-// -----------------------------
-// ACCOUNT BUTTON
-// -----------------------------
+/* =========================
+   LEADERBOARD TABS
+========================= */
+
+const leaderboardTabs =
+  document.querySelectorAll(
+    ".leaderboard-tab"
+  );
+
+leaderboardTabs.forEach(
+  button => {
+
+    button.addEventListener(
+      "click",
+      () => {
+
+        leaderboardTabs.forEach(
+          tab =>
+            tab.classList.remove(
+              "active"
+            )
+        );
+
+        button.classList.add(
+          "active"
+        );
+
+        loadLeaderboard(
+          button.dataset.period
+        );
+
+      }
+    );
+
+  }
+);
+
+
+/* =========================
+   SAVE SCORE
+========================= */
+
+async function saveScore() {
+
+  const {
+    data: {
+      user
+    }
+  } =
+    await supabaseClient.auth.getUser();
+
+  if (!user) {
+    return;
+  }
+
+  const {
+    error
+  } =
+    await supabaseClient
+      .from("score_history")
+      .insert({
+        user_id:
+          user.id,
+
+        score:
+          score
+      });
+
+  if (error) {
+
+    console.error(
+      "Could not save score:",
+      error.message
+    );
+
+    return;
+
+  }
+
+  await loadLeaderboard(
+    "today"
+  );
+
+}
+
+
+/* =========================
+   PROFILE
+========================= */
+
+async function createProfile(
+  user
+) {
+
+  const pendingUsername =
+    localStorage.getItem(
+      "pendingUsername"
+    );
+
+  if (!pendingUsername) {
+    return;
+  }
+
+  const {
+    data: existing
+  } =
+    await supabaseClient
+      .from("profiles")
+      .select("id")
+      .eq(
+        "id",
+        user.id
+      )
+      .maybeSingle();
+
+  if (existing) {
+
+    localStorage.removeItem(
+      "pendingUsername"
+    );
+
+    return;
+
+  }
+
+  const {
+    error
+  } =
+    await supabaseClient
+      .from("profiles")
+      .insert({
+        id: user.id,
+        username:
+          pendingUsername,
+        best_score: 0
+      });
+
+  if (error) {
+
+    console.error(
+      "Could not create profile:",
+      error.message
+    );
+
+    return;
+
+  }
+
+  localStorage.removeItem(
+    "pendingUsername"
+  );
+
+}
+
+
+/* =========================
+   CHECK LOGIN
+========================= */
+
+async function checkLogin() {
+
+  const {
+    data: {
+      user
+    }
+  } =
+    await supabaseClient.auth.getUser();
+
+  if (!user) {
+
+    accountButton.textContent =
+      "Account";
+
+    return;
+
+  }
+
+  await createProfile(
+    user
+  );
+
+  const {
+    data: profile
+  } =
+    await supabaseClient
+      .from("profiles")
+      .select("username")
+      .eq(
+        "id",
+        user.id
+      )
+      .maybeSingle();
+
+  if (profile) {
+
+    accountButton.textContent =
+      profile.username;
+
+  }
+
+  else {
+
+    accountButton.textContent =
+      "Account";
+
+  }
+
+}
+
+
+/* =========================
+   ACCOUNT MODAL
+========================= */
 
 accountButton.addEventListener(
   "click",
@@ -2185,16 +2296,41 @@ accountButton.addEventListener(
 
     if (user) {
 
-      await supabaseClient.auth.signOut();
+      const confirmLogout =
+        confirm(
+          "Sign out?"
+        );
 
-      accountButton.textContent =
-        "Account";
+      if (
+        confirmLogout
+      ) {
+
+        await supabaseClient.auth.signOut();
+
+        await checkLogin();
+
+      }
 
       return;
 
     }
 
-    showSignIn();
+    normalAuth.classList.remove(
+      "hidden"
+    );
+
+    resetPasswordContainer.classList.add(
+      "hidden"
+    );
+
+    authTitle.textContent =
+      "Account";
+
+    authDescription.textContent =
+      "Sign in or create an account.";
+
+    authMessage.textContent =
+      "";
 
     accountModal.style.display =
       "flex";
@@ -2203,61 +2339,26 @@ accountButton.addEventListener(
 );
 
 
-// Close modal by clicking outside
+/* =========================
+   CLOSE ACCOUNT
+========================= */
 
-accountModal.addEventListener(
-  "click",
-  event => {
-
-    if (
-      event.target ===
-      accountModal
-    ) {
-
-      accountModal.style.display =
-        "none";
-
-    }
-
-  }
-);
-
-
-// -----------------------------
-// SWITCH SIGN IN / SIGN UP
-// -----------------------------
-
-switchAuthButton.addEventListener(
+closeAccountButton.addEventListener(
   "click",
   () => {
 
-    if (
-      authMode === "signin"
-    ) {
-
-      showSignUp();
-
-    } else {
-
-      showSignIn();
-
-    }
+    accountModal.style.display =
+      "none";
 
   }
 );
 
 
-// -----------------------------
-// CREATE ACCOUNT
-// -----------------------------
+/* =========================
+   SIGN IN
+========================= */
 
-signUpButton.addEventListener(
-  "click",
-  showSignUp
-);
-
-
-authButton.addEventListener(
+loginButton.addEventListener(
   "click",
   async () => {
 
@@ -2267,145 +2368,36 @@ authButton.addEventListener(
     const password =
       passwordInput.value;
 
-    const username =
-      usernameInput.value.trim();
-
-    authMessage.textContent =
-      "";
-
     if (
-      authMode === "signup"
+      !email ||
+      !password
     ) {
 
-      if (
-        !/^[A-Za-z0-9_]{3,20}$/.test(
-          username
-        )
-      ) {
-
-        authMessage.textContent =
-          "Username must be 3–20 characters and only use letters, numbers, and underscores.";
-
-        return;
-
-      }
-
-      if (!email) {
-
-        authMessage.textContent =
-          "Please enter an email.";
-
-        return;
-
-      }
-
-      if (
-        password.length < 6
-      ) {
-
-        authMessage.textContent =
-          "Password must be at least 6 characters.";
-
-        return;
-
-      }
-
-
-      // Check username
-
-      const {
-        data: existingUsername,
-        error: usernameError
-      } =
-        await supabaseClient
-          .from("profiles")
-          .select("id")
-          .eq("username", username)
-          .maybeSingle();
-
-      if (usernameError) {
-
-        authMessage.textContent =
-          "Could not check username: " +
-          usernameError.message;
-
-        return;
-
-      }
-
-      if (
-        existingUsername
-      ) {
-
-        authMessage.textContent =
-          "That username is already taken.";
-
-        return;
-
-      }
-
-
-      localStorage.setItem(
-        "pendingUsername",
-        username
-      );
-
-
-      const {
-        error
-      } =
-        await supabaseClient.auth.signUp({
-          email: email,
-          password: password,
-          options: {
-            emailRedirectTo:
-              window.location.origin +
-              window.location.pathname
-          }
-        });
-
-
-      if (error) {
-
-        authMessage.textContent =
-          "Could not create account: " +
-          error.message;
-
-        return;
-
-      }
-
       authMessage.textContent =
-        "Account created! Check your email to confirm it.";
+        "Enter your email and password.";
 
       return;
 
     }
 
-
-    // SIGN IN
-
-    if (!email || !password) {
-
-      authMessage.textContent =
-        "Please enter your email and password.";
-
-      return;
-
-    }
+    authMessage.textContent =
+      "Signing in...";
 
     const {
       error
     } =
       await supabaseClient.auth.signInWithPassword({
-        email: email,
-        password: password
+        email:
+          email,
+
+        password:
+          password
       });
 
     if (error) {
 
       authMessage.textContent =
-        "Could not sign in: " +
+        "Sign in failed: " +
         error.message;
 
       return;
@@ -2415,20 +2407,200 @@ authButton.addEventListener(
     authMessage.textContent =
       "Signed in!";
 
-    accountModal.style.display =
-      "none";
-
     await checkLogin();
 
     await loadLeaderboard();
+
+    setTimeout(
+      () => {
+        accountModal.style.display =
+          "none";
+      },
+      500
+    );
 
   }
 );
 
 
-// -----------------------------
-// FORGOT PASSWORD
-// -----------------------------
+/* =========================
+   SIGN UP
+========================= */
+
+signupButton.addEventListener(
+  "click",
+  async () => {
+
+    const username =
+      usernameInput.value.trim();
+
+    const email =
+      emailInput.value.trim();
+
+    const password =
+      passwordInput.value;
+
+    if (
+      username.length < 3 ||
+      username.length > 20
+    ) {
+
+      authMessage.textContent =
+        "Username must be 3–20 characters.";
+
+      return;
+
+    }
+
+    if (
+      !/^[a-zA-Z0-9_]+$/.test(
+        username
+      )
+    ) {
+
+      authMessage.textContent =
+        "Username can only contain letters, numbers, and underscores.";
+
+      return;
+
+    }
+
+    if (
+      !email ||
+      !password
+    ) {
+
+      authMessage.textContent =
+        "Enter an email and password.";
+
+      return;
+
+    }
+
+    if (
+      password.length < 6
+    ) {
+
+      authMessage.textContent =
+        "Password must be at least 6 characters.";
+
+      return;
+
+    }
+
+    authMessage.textContent =
+      "Checking username...";
+
+    const {
+      data: existingUsername,
+      error: usernameError
+    } =
+      await supabaseClient
+        .from("profiles")
+        .select("id")
+        .eq(
+          "username",
+          username
+        )
+        .maybeSingle();
+
+    if (usernameError) {
+
+      authMessage.textContent =
+        "Could not check username: " +
+        usernameError.message;
+
+      return;
+
+    }
+
+    if (
+      existingUsername
+    ) {
+
+      authMessage.textContent =
+        "That username is already taken.";
+
+      return;
+
+    }
+
+    localStorage.setItem(
+      "pendingUsername",
+      username
+    );
+
+    authMessage.textContent =
+      "Creating account...";
+
+    const {
+      data,
+      error
+    } =
+      await supabaseClient.auth.signUp({
+        email:
+          email,
+
+        password:
+          password,
+
+        options: {
+          emailRedirectTo:
+            window.location.origin +
+            window.location.pathname
+        }
+      });
+
+    if (error) {
+
+      authMessage.textContent =
+        "Could not create account: " +
+        error.message;
+
+      return;
+
+    }
+
+    if (
+      data.user &&
+      data.session
+    ) {
+
+      await createProfile(
+        data.user
+      );
+
+      authMessage.textContent =
+        "Account created!";
+
+      await checkLogin();
+
+      await loadLeaderboard();
+
+      setTimeout(
+        () => {
+          accountModal.style.display =
+            "none";
+        },
+        800
+      );
+
+    }
+
+    else {
+
+      authMessage.textContent =
+        "Account created! Check your email to confirm it.";
+
+    }
+
+  }
+);
+
+
+/* =========================
+   FORGOT PASSWORD
+========================= */
 
 forgotPasswordButton.addEventListener(
   "click",
@@ -2472,15 +2644,43 @@ forgotPasswordButton.addEventListener(
     }
 
     authMessage.textContent =
-      "Password reset email sent!";
+      "Password reset email sent.";
 
   }
 );
 
 
-// -----------------------------
-// PASSWORD RESET
-// -----------------------------
+/* =========================
+   PASSWORD RESET
+========================= */
+
+function showPasswordReset() {
+
+  normalAuth.classList.add(
+    "hidden"
+  );
+
+  resetPasswordContainer.classList.remove(
+    "hidden"
+  );
+
+  authTitle.textContent =
+    "Reset Password";
+
+  authDescription.textContent =
+    "";
+
+  resetMessage.textContent =
+    "";
+
+  newPasswordInput.value =
+    "";
+
+  accountModal.style.display =
+    "flex";
+
+}
+
 
 resetPasswordButton.addEventListener(
   "click",
@@ -2551,283 +2751,9 @@ resetPasswordButton.addEventListener(
 );
 
 
-// -----------------------------
-// CREATE PROFILE
-// -----------------------------
-
-async function createProfile(
-  user
-) {
-
-  const pendingUsername =
-    localStorage.getItem(
-      "pendingUsername"
-    );
-
-  if (!pendingUsername) {
-    return;
-  }
-
-  const {
-    data: existingProfile
-  } =
-    await supabaseClient
-      .from("profiles")
-      .select("id")
-      .eq("id", user.id)
-      .maybeSingle();
-
-  if (existingProfile) {
-
-    localStorage.removeItem(
-      "pendingUsername"
-    );
-
-    return;
-
-  }
-
-  const {
-    error
-  } =
-    await supabaseClient
-      .from("profiles")
-      .insert({
-        id: user.id,
-        username:
-          pendingUsername,
-        best_score: 0
-      });
-
-  if (error) {
-
-    console.error(
-      "Could not create profile:",
-      error.message
-    );
-
-    return;
-
-  }
-
-  localStorage.removeItem(
-    "pendingUsername"
-  );
-
-}
-
-
-// -----------------------------
-// CHECK LOGIN
-// -----------------------------
-
-async function checkLogin() {
-
-  const {
-    data: {
-      user
-    }
-  } =
-    await supabaseClient.auth.getUser();
-
-  if (!user) {
-
-    accountButton.textContent =
-      "Account";
-
-    return;
-
-  }
-
-  await createProfile(
-    user
-  );
-
-  const {
-    data: profile
-  } =
-    await supabaseClient
-      .from("profiles")
-      .select("username")
-      .eq("id", user.id)
-      .maybeSingle();
-
-  if (profile) {
-
-    accountButton.textContent =
-      profile.username;
-
-  } else {
-
-    accountButton.textContent =
-      "Account";
-
-  }
-
-}
-
-
-// -----------------------------
-// SAVE SCORE
-// -----------------------------
-
-async function saveScore() {
-
-  const {
-    data: {
-      user
-    }
-  } =
-    await supabaseClient.auth.getUser();
-
-  if (!user) {
-    return;
-  }
-
-  const {
-    data: profile,
-    error
-  } =
-    await supabaseClient
-      .from("profiles")
-      .select("best_score")
-      .eq("id", user.id)
-      .maybeSingle();
-
-  if (error) {
-
-    console.error(
-      "Could not load profile:",
-      error.message
-    );
-
-    return;
-
-  }
-
-  if (
-    !profile
-  ) {
-
-    await createProfile(
-      user
-    );
-
-    return;
-
-  }
-
-  if (
-    score <=
-    profile.best_score
-  ) {
-
-    return;
-
-  }
-
-  const {
-    error: updateError
-  } =
-    await supabaseClient
-      .from("profiles")
-      .update({
-        best_score:
-          score
-      })
-      .eq("id", user.id);
-
-  if (updateError) {
-
-    console.error(
-      "Could not save score:",
-      updateError.message
-    );
-
-  }
-
-  await loadLeaderboard();
-
-}
-
-
-// -----------------------------
-// LEADERBOARD
-// -----------------------------
-
-async function loadLeaderboard() {
-
-  const {
-    data,
-    error
-  } =
-    await supabaseClient
-      .from("profiles")
-      .select(
-        "username,best_score"
-      )
-      .order(
-        "best_score",
-        {
-          ascending: false
-        }
-      )
-      .limit(10);
-
-  if (error) {
-
-    leaderboardElement.textContent =
-      "Could not load leaderboard.";
-
-    console.error(
-      error.message
-    );
-
-    return;
-
-  }
-
-  if (
-    !data ||
-    data.length === 0
-  ) {
-
-    leaderboardElement.textContent =
-      "No scores yet.";
-
-    return;
-
-  }
-
-  leaderboardElement.innerHTML =
-    "";
-
-  data.forEach(
-    (player, index) => {
-
-      const row =
-        document.createElement("div");
-
-      row.className =
-        "leaderboard-row";
-
-      row.innerHTML =
-        `<span>#${index + 1} ${player.username}</span>
-         <span>${player.best_score}</span>`;
-
-      leaderboardElement.appendChild(
-        row
-      );
-
-    }
-  );
-
-}
-
-
-// -----------------------------
-// AUTH STATE
-// -----------------------------
+/* =========================
+   AUTH STATE
+========================= */
 
 supabaseClient.auth.onAuthStateChange(
   async event => {
@@ -2851,17 +2777,24 @@ supabaseClient.auth.onAuthStateChange(
 );
 
 
-// -----------------------------
-// INITIALIZE
-// -----------------------------
+/* =========================
+   START GAME
+========================= */
+
+challenge =
+  makeDailyChallenge();
+
+currentWord =
+  challenge.start;
+
+chain =
+  [challenge.start];
 
 updateGameDisplay();
 
-checkLogin();
-
-loadLeaderboard();
-
-wordInput.focus();
+loadLeaderboard(
+  "today"
+);
 
 </script>
 
