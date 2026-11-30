@@ -237,6 +237,7 @@ input {
   justify-content: center;
   align-items: center;
   padding: 20px;
+  z-index: 1000;
 }
 
 .modal-box {
@@ -280,6 +281,14 @@ input {
 
 .hidden {
   display: none !important;
+}
+
+.reset-box {
+  margin-top: 10px;
+}
+
+.reset-box p {
+  color: #aaa;
 }
 </style>
 </head>
@@ -418,70 +427,113 @@ input {
 
   <div class="modal-box">
 
-    <h2 id="authTitle">
-      Sign In
-    </h2>
+    <!-- NORMAL AUTH -->
 
-    <p id="authDescription">
-      Sign in to save your score and appear on the leaderboard.
-    </p>
+    <div id="normalAuth">
 
+      <h2 id="authTitle">
+        Sign In
+      </h2>
 
-    <input
-      id="emailInput"
-      type="email"
-      placeholder="Email"
-    >
+      <p id="authDescription">
+        Sign in to save your score and appear on the leaderboard.
+      </p>
 
-
-    <input
-      id="passwordInput"
-      type="password"
-      placeholder="Password"
-    >
-
-
-    <div
-      id="usernameContainer"
-      class="hidden">
 
       <input
-        id="usernameInput"
-        maxlength="20"
-        placeholder="Username"
+        id="emailInput"
+        type="email"
+        placeholder="Email"
       >
 
+
+      <input
+        id="passwordInput"
+        type="password"
+        placeholder="Password"
+      >
+
+
+      <div
+        id="usernameContainer"
+        class="hidden">
+
+        <input
+          id="usernameInput"
+          maxlength="20"
+          placeholder="Username"
+        >
+
+      </div>
+
+
+      <button
+        class="form-button"
+        id="authSubmitButton">
+        Sign In
+      </button>
+
+
+      <button
+        class="switch-button"
+        id="forgotPasswordButton">
+        Forgot password?
+      </button>
+
+
+      <div
+        class="auth-message"
+        id="authMessage">
+      </div>
+
+
+      <button
+        class="switch-button"
+        id="switchAuthButton">
+        Need an account? Sign up
+      </button>
+
     </div>
 
 
-    <button
-      class="form-button"
-      id="authSubmitButton">
-      Sign In
-    </button>
-
-
-    <button
-      class="switch-button"
-      id="forgotPasswordButton">
-      Forgot password?
-    </button>
-
+    <!-- PASSWORD RESET -->
 
     <div
-      class="auth-message"
-      id="authMessage">
+      id="resetPasswordContainer"
+      class="hidden reset-box">
+
+      <h2>
+        Reset Password
+      </h2>
+
+      <p>
+        Enter your new password below.
+      </p>
+
+
+      <input
+        id="newPasswordInput"
+        type="password"
+        placeholder="New password"
+      >
+
+
+      <button
+        class="form-button"
+        id="resetPasswordButton">
+        Set New Password
+      </button>
+
+
+      <div
+        class="auth-message"
+        id="resetMessage">
+      </div>
+
     </div>
 
 
-    <button
-      class="switch-button"
-      id="switchAuthButton">
-      Need an account? Sign up
-    </button>
-
-
-    <br><br>
+    <br>
 
 
     <button id="closeModal">
@@ -1040,12 +1092,13 @@ const wordConnections = {
 
 
 /* =========================================================
-   DAILY RANDOMIZER
+   DAILY CHALLENGE
 ========================================================= */
 
 function getDayKey() {
 
-  const now = new Date();
+  const now =
+    new Date();
 
   return (
     now.getUTCFullYear() +
@@ -1060,13 +1113,16 @@ function getDayKey() {
 
 function seededRandom(seed) {
 
-  let value = seed >>> 0;
+  let value =
+    seed >>> 0;
 
   return function () {
 
-    value += 0x6D2B79F5;
+    value +=
+      0x6D2B79F5;
 
-    let t = value;
+    let t =
+      value;
 
     t =
       Math.imul(
@@ -1074,7 +1130,8 @@ function seededRandom(seed) {
         t | 1
       );
 
-    t ^= t +
+    t ^=
+      t +
       Math.imul(
         t ^ (t >>> 7),
         t | 61
@@ -1126,6 +1183,7 @@ function makeDailyChallenge() {
       getDaySeed()
     );
 
+
   const words =
     Object.keys(
       wordConnections
@@ -1140,7 +1198,7 @@ function makeDailyChallenge() {
     );
 
 
-  let start =
+  const start =
     candidates[
       Math.floor(
         random() *
@@ -1151,6 +1209,7 @@ function makeDailyChallenge() {
 
   let current =
     start;
+
 
   let path = [
     start
@@ -1170,7 +1229,7 @@ function makeDailyChallenge() {
     i++
   ) {
 
-    let options =
+    const options =
       (
         wordConnections[
           current
@@ -1212,8 +1271,11 @@ function makeDailyChallenge() {
 
 
   return {
-    start: path[0],
-    target: path[path.length - 1]
+    start:
+      path[0],
+
+    target:
+      path[path.length - 1]
   };
 
 }
@@ -1368,6 +1430,31 @@ const leaderboardList =
     "leaderboardList"
   );
 
+const normalAuth =
+  document.getElementById(
+    "normalAuth"
+  );
+
+const resetPasswordContainer =
+  document.getElementById(
+    "resetPasswordContainer"
+  );
+
+const newPasswordInput =
+  document.getElementById(
+    "newPasswordInput"
+  );
+
+const resetPasswordButton =
+  document.getElementById(
+    "resetPasswordButton"
+  );
+
+const resetMessage =
+  document.getElementById(
+    "resetMessage"
+  );
+
 
 /* =========================================================
    AUTH MODE
@@ -1378,6 +1465,15 @@ let authMode =
 
 
 function updateAuthModal() {
+
+  normalAuth.classList.remove(
+    "hidden"
+  );
+
+  resetPasswordContainer.classList.add(
+    "hidden"
+  );
+
 
   if (
     authMode ===
@@ -1428,8 +1524,41 @@ function updateAuthModal() {
 
   }
 
+
   authMessage.textContent =
     "";
+
+}
+
+
+/* =========================================================
+   SHOW PASSWORD RESET SCREEN
+========================================================= */
+
+function showPasswordReset() {
+
+  normalAuth.classList.add(
+    "hidden"
+  );
+
+  resetPasswordContainer.classList.remove(
+    "hidden"
+  );
+
+  authTitle.textContent =
+    "Reset Password";
+
+  authDescription.textContent =
+    "";
+
+  resetMessage.textContent =
+    "";
+
+  newPasswordInput.value =
+    "";
+
+  accountModal.style.display =
+    "flex";
 
 }
 
@@ -1514,7 +1643,7 @@ function updateGameDisplay() {
 
 
 /* =========================================================
-   FIND PATH TO TARGET
+   FIND PATH
 ========================================================= */
 
 function findPath(
@@ -1606,7 +1735,7 @@ async function submitWord() {
   }
 
 
-  let nextWord =
+  const nextWord =
     wordInput.value
       .toLowerCase()
       .replace(
@@ -1663,6 +1792,7 @@ async function submitWord() {
     );
 
     score += 10;
+
 
     messageElement.textContent =
       "+10";
@@ -1746,20 +1876,6 @@ hintButton.addEventListener(
       path[1];
 
 
-    if (
-      chain.includes(
-        hint
-      )
-    ) {
-
-      messageElement.textContent =
-        "No unused hint is available.";
-
-      return;
-
-    }
-
-
     score =
       Math.max(
         0,
@@ -1825,7 +1941,7 @@ redoButton.addEventListener(
 
 
 /* =========================================================
-   SUBMIT BUTTON / ENTER
+   SUBMIT / ENTER
 ========================================================= */
 
 submitButton.addEventListener(
@@ -1871,15 +1987,15 @@ function updateCountdown() {
 
 
   const remaining =
-    tomorrow - now;
+    Math.max(
+      0,
+      tomorrow - now
+    );
 
 
   const totalSeconds =
-    Math.max(
-      0,
-      Math.floor(
-        remaining / 1000
-      )
+    Math.floor(
+      remaining / 1000
     );
 
 
@@ -1891,8 +2007,7 @@ function updateCountdown() {
 
   const minutes =
     Math.floor(
-      (totalSeconds % 3600) /
-      60
+      (totalSeconds % 3600) / 60
     );
 
 
@@ -1993,20 +2108,10 @@ switchAuthButton.addEventListener(
   "click",
   () => {
 
-    if (
-      authMode ===
-      "signin"
-    ) {
-
-      authMode =
-        "signup";
-
-    } else {
-
-      authMode =
-        "signin";
-
-    }
+    authMode =
+      authMode === "signin"
+        ? "signup"
+        : "signin";
 
 
     updateAuthModal();
@@ -2077,7 +2182,7 @@ forgotPasswordButton.addEventListener(
 
 
 /* =========================================================
-   EMAIL AUTH
+   CREATE ACCOUNT / SIGN IN
 ========================================================= */
 
 authSubmitButton.addEventListener(
@@ -2108,9 +2213,7 @@ authSubmitButton.addEventListener(
       "Loading...";
 
 
-    /* -------------------------
-       SIGN IN
-    ------------------------- */
+    /* SIGN IN */
 
     if (
       authMode ===
@@ -2151,9 +2254,7 @@ authSubmitButton.addEventListener(
     }
 
 
-    /* -------------------------
-       SIGN UP
-    ------------------------- */
+    /* SIGN UP */
 
     const username =
       usernameInput.value.trim();
@@ -2187,8 +2288,7 @@ authSubmitButton.addEventListener(
 
 
     /*
-      Check whether username is already
-      being used.
+      Check username first.
     */
 
     const {
@@ -2230,11 +2330,6 @@ authSubmitButton.addEventListener(
     }
 
 
-    /*
-      Save username temporarily so
-      it survives email confirmation.
-    */
-
     localStorage.setItem(
       "pendingUsername",
       username
@@ -2272,11 +2367,6 @@ authSubmitButton.addEventListener(
     }
 
 
-    /*
-      If email confirmation is disabled,
-      there will already be a session.
-    */
-
     if (
       data.session
     ) {
@@ -2302,6 +2392,91 @@ authSubmitButton.addEventListener(
         "Account created! Check your email to confirm your account.";
 
     }
+
+  }
+);
+
+
+/* =========================================================
+   SET NEW PASSWORD
+========================================================= */
+
+resetPasswordButton.addEventListener(
+  "click",
+  async () => {
+
+    const newPassword =
+      newPasswordInput.value;
+
+
+    if (
+      newPassword.length < 6
+    ) {
+
+      resetMessage.textContent =
+        "Password must be at least 6 characters.";
+
+      return;
+
+    }
+
+
+    resetMessage.textContent =
+      "Changing password...";
+
+
+    const {
+      error
+    } =
+      await supabaseClient.auth.updateUser(
+        {
+          password:
+            newPassword
+        }
+      );
+
+
+    if (
+      error
+    ) {
+
+      resetMessage.textContent =
+        "Could not change password: " +
+        error.message;
+
+      return;
+
+    }
+
+
+    resetMessage.textContent =
+      "Password changed successfully!";
+
+
+    setTimeout(
+      async () => {
+
+        resetPasswordContainer.classList.add(
+          "hidden"
+        );
+
+        normalAuth.classList.remove(
+          "hidden"
+        );
+
+        accountModal.style.display =
+          "none";
+
+
+        newPasswordInput.value =
+          "";
+
+
+        await checkLogin();
+
+      },
+      1500
+    );
 
   }
 );
@@ -2452,11 +2627,6 @@ async function checkLogin() {
 
   }
 
-
-  /*
-    If this is a newly confirmed account,
-    retrieve the username saved during signup.
-  */
 
   const pendingUsername =
     localStorage.getItem(
@@ -2683,7 +2853,31 @@ async function loadLeaderboard() {
 ========================================================= */
 
 supabaseClient.auth.onAuthStateChange(
-  async () => {
+  async (event) => {
+
+    /*
+      THIS is the important part.
+
+      When the recovery email is clicked,
+      Supabase creates a recovery session
+      and fires PASSWORD_RECOVERY.
+
+      Instead of treating that like a
+      normal login, we show the new-password
+      screen.
+    */
+
+    if (
+      event ===
+      "PASSWORD_RECOVERY"
+    ) {
+
+      showPasswordReset();
+
+      return;
+
+    }
+
 
     await checkLogin();
 
@@ -2694,7 +2888,7 @@ supabaseClient.auth.onAuthStateChange(
 
 
 /* =========================================================
-   START
+   INITIALIZE
 ========================================================= */
 
 updateGameDisplay();
