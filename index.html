@@ -48,6 +48,12 @@ h1 {
   margin-bottom: 20px;
 }
 
+.account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 button {
   background: #333;
   color: white;
@@ -65,12 +71,6 @@ button:hover {
 button:disabled {
   opacity: 0.4;
   cursor: not-allowed;
-}
-
-.account {
-  display: flex;
-  align-items: center;
-  gap: 10px;
 }
 
 .score {
@@ -161,18 +161,6 @@ input {
   margin-bottom: 20px;
 }
 
-.countdown {
-  text-align: center;
-  color: #aaa;
-  margin-top: 10px;
-  margin-bottom: 20px;
-}
-
-.countdown span {
-  color: white;
-  font-weight: bold;
-}
-
 .chain {
   display: flex;
   flex-wrap: wrap;
@@ -192,6 +180,18 @@ input {
 .arrow {
   color: #666;
   font-size: 20px;
+}
+
+.countdown {
+  text-align: center;
+  color: #aaa;
+  margin-top: 25px;
+  margin-bottom: 20px;
+}
+
+.countdown span {
+  color: white;
+  font-weight: bold;
 }
 
 .leaderboard {
@@ -258,11 +258,8 @@ input {
 
 .auth-message {
   color: #aaa;
-  min-height: 20px;
-}
-
-.hidden {
-  display: none !important;
+  min-height: 40px;
+  margin-top: 10px;
 }
 
 .form-button {
@@ -280,6 +277,10 @@ input {
   background: transparent;
   text-decoration: underline;
 }
+
+.hidden {
+  display: none !important;
+}
 </style>
 </head>
 
@@ -290,11 +291,13 @@ input {
   <div class="topbar">
 
     <div class="account">
+
       <button id="accountButton">
         Make Account / Sign In
       </button>
 
       <span id="usernameDisplay"></span>
+
     </div>
 
     <div class="score">
@@ -303,20 +306,25 @@ input {
 
   </div>
 
+
   <h1>Daily Chain</h1>
 
   <div class="subtitle">
     Find a natural phrase from the current word to the target.
   </div>
 
+
   <div class="target">
+
     <div>Target</div>
 
     <div
       class="target-word"
       id="targetWord">
     </div>
+
   </div>
+
 
   <div class="current">
 
@@ -330,6 +338,7 @@ input {
     </div>
 
   </div>
+
 
   <div class="input-area">
 
@@ -348,6 +357,7 @@ input {
 
   </div>
 
+
   <div class="actions">
 
     <button
@@ -364,17 +374,28 @@ input {
 
   </div>
 
+
   <div
     class="message"
     id="message">
   </div>
 
-  <div class="chain" id="chain"></div>
+
+  <div
+    class="chain"
+    id="chain">
+  </div>
+
 
   <div class="countdown">
+
     New challenge in:
-    <span id="countdown">00:00:00</span>
+    <span id="countdown">
+      00:00:00
+    </span>
+
   </div>
+
 
   <div class="leaderboard">
 
@@ -405,15 +426,20 @@ input {
       Sign in to save your score and appear on the leaderboard.
     </p>
 
+
     <input
       id="emailInput"
       type="email"
-      placeholder="Email">
+      placeholder="Email"
+    >
+
 
     <input
       id="passwordInput"
       type="password"
-      placeholder="Password">
+      placeholder="Password"
+    >
+
 
     <div
       id="usernameContainer"
@@ -422,9 +448,11 @@ input {
       <input
         id="usernameInput"
         maxlength="20"
-        placeholder="Username">
+        placeholder="Username"
+      >
 
     </div>
+
 
     <button
       class="form-button"
@@ -432,10 +460,19 @@ input {
       Sign In
     </button>
 
+
+    <button
+      class="switch-button"
+      id="forgotPasswordButton">
+      Forgot password?
+    </button>
+
+
     <div
       class="auth-message"
       id="authMessage">
     </div>
+
 
     <button
       class="switch-button"
@@ -443,7 +480,9 @@ input {
       Need an account? Sign up
     </button>
 
+
     <br><br>
+
 
     <button id="closeModal">
       Cancel
@@ -1001,7 +1040,7 @@ const wordConnections = {
 
 
 /* =========================================================
-   DAILY CHALLENGE
+   DAILY RANDOMIZER
 ========================================================= */
 
 function getDayKey() {
@@ -1009,11 +1048,11 @@ function getDayKey() {
   const now = new Date();
 
   return (
-    now.getFullYear() +
+    now.getUTCFullYear() +
     "-" +
-    (now.getMonth() + 1) +
+    (now.getUTCMonth() + 1) +
     "-" +
-    now.getDate()
+    now.getUTCDate()
   );
 
 }
@@ -1092,54 +1131,68 @@ function makeDailyChallenge() {
       wordConnections
     );
 
-  const start =
-    words[
+
+  const candidates =
+    words.filter(
+      word =>
+        wordConnections[word] &&
+        wordConnections[word].length > 0
+    );
+
+
+  let start =
+    candidates[
       Math.floor(
         random() *
-        words.length
+        candidates.length
       )
     ];
+
 
   let current =
     start;
 
-  let target =
-    start;
-
-  const steps =
-    3 +
-    Math.floor(
-      random() * 4
-    );
-
-  const used = [
+  let path = [
     start
   ];
 
+
+  const desiredLength =
+    4 +
+    Math.floor(
+      random() * 3
+    );
+
+
   for (
-    let i = 0;
-    i < steps;
+    let i = 1;
+    i < desiredLength;
     i++
   ) {
 
     let options =
-      wordConnections[
-        current
-      ] || [];
-
-    options =
-      options.filter(
+      (
+        wordConnections[
+          current
+        ] || []
+      ).filter(
         word =>
-          !used.includes(word)
+          !path.includes(
+            word
+          )
       );
+
 
     if (
       options.length === 0
     ) {
+
       break;
+
     }
 
-    target =
+
+    const next =
       options[
         Math.floor(
           random() *
@@ -1147,44 +1200,20 @@ function makeDailyChallenge() {
         )
       ];
 
-    current =
-      target;
 
-    used.push(
-      current
+    path.push(
+      next
     );
 
-  }
-
-
-  if (
-    target === start
-  ) {
-
-    const options =
-      wordConnections[
-        start
-      ] || [];
-
-    if (
-      options.length > 0
-    ) {
-
-      target =
-        options[
-          Math.floor(
-            random() *
-            options.length
-          )
-        ];
-
-    }
+    current =
+      next;
 
   }
+
 
   return {
-    start,
-    target
+    start: path[0],
+    target: path[path.length - 1]
   };
 
 }
@@ -1304,6 +1333,11 @@ const authSubmitButton =
     "authSubmitButton"
   );
 
+const forgotPasswordButton =
+  document.getElementById(
+    "forgotPasswordButton"
+  );
+
 const switchAuthButton =
   document.getElementById(
     "switchAuthButton"
@@ -1339,13 +1373,15 @@ const leaderboardList =
    AUTH MODE
 ========================================================= */
 
-let authMode = "signin";
+let authMode =
+  "signin";
 
 
 function updateAuthModal() {
 
   if (
-    authMode === "signin"
+    authMode ===
+    "signin"
   ) {
 
     authTitle.textContent =
@@ -1358,6 +1394,10 @@ function updateAuthModal() {
       "Sign In";
 
     usernameContainer.classList.add(
+      "hidden"
+    );
+
+    forgotPasswordButton.classList.remove(
       "hidden"
     );
 
@@ -1376,6 +1416,10 @@ function updateAuthModal() {
       "Create Account";
 
     usernameContainer.classList.remove(
+      "hidden"
+    );
+
+    forgotPasswordButton.classList.add(
       "hidden"
     );
 
@@ -1405,11 +1449,16 @@ function updateGameDisplay() {
   scoreElement.textContent =
     score;
 
+
   chainElement.innerHTML =
     "";
 
+
   chain.forEach(
-    (word, index) => {
+    (
+      word,
+      index
+    ) => {
 
       const wordElement =
         document.createElement(
@@ -1457,6 +1506,88 @@ function updateGameDisplay() {
     chain.length <= 1 ||
     gameWon;
 
+
+  hintButton.disabled =
+    gameWon;
+
+}
+
+
+/* =========================================================
+   FIND PATH TO TARGET
+========================================================= */
+
+function findPath(
+  start,
+  target
+) {
+
+  const queue = [
+    [start]
+  ];
+
+  const visited =
+    new Set([
+      start
+    ]);
+
+
+  while (
+    queue.length > 0
+  ) {
+
+    const path =
+      queue.shift();
+
+    const last =
+      path[
+        path.length - 1
+      ];
+
+
+    if (
+      last === target
+    ) {
+
+      return path;
+
+    }
+
+
+    const nextWords =
+      wordConnections[
+        last
+      ] || [];
+
+
+    for (
+      const next of nextWords
+    ) {
+
+      if (
+        !visited.has(
+          next
+        )
+      ) {
+
+        visited.add(
+          next
+        );
+
+        queue.push([
+          ...path,
+          next
+        ]);
+
+      }
+
+    }
+
+  }
+
+
+  return null;
+
 }
 
 
@@ -1466,8 +1597,12 @@ function updateGameDisplay() {
 
 async function submitWord() {
 
-  if (gameWon) {
+  if (
+    gameWon
+  ) {
+
     return;
+
   }
 
 
@@ -1480,8 +1615,12 @@ async function submitWord() {
       );
 
 
-  if (!nextWord) {
+  if (
+    !nextWord
+  ) {
+
     return;
+
   }
 
 
@@ -1528,6 +1667,7 @@ async function submitWord() {
     messageElement.textContent =
       "+10";
 
+
     updateGameDisplay();
 
 
@@ -1541,14 +1681,18 @@ async function submitWord() {
 
       score += 50;
 
+
       messageElement.textContent =
         "🎉 You reached the target! +50";
 
+
       updateGameDisplay();
+
 
       await saveScore();
 
     }
+
 
     return;
 
@@ -1569,32 +1713,29 @@ hintButton.addEventListener(
   "click",
   () => {
 
-    if (gameWon) {
+    if (
+      gameWon
+    ) {
+
       return;
+
     }
 
 
-    const possibleWords =
-      wordConnections[
-        currentWord
-      ] || [];
-
-
-    const unusedWords =
-      possibleWords.filter(
-        word =>
-          !chain.includes(
-            word
-          )
+    const path =
+      findPath(
+        currentWord,
+        challenge.target
       );
 
 
     if (
-      unusedWords.length === 0
+      !path ||
+      path.length < 2
     ) {
 
       messageElement.textContent =
-        "There are no unused moves from here.";
+        "No hint is available.";
 
       return;
 
@@ -1602,7 +1743,21 @@ hintButton.addEventListener(
 
 
     const hint =
-      unusedWords[0];
+      path[1];
+
+
+    if (
+      chain.includes(
+        hint
+      )
+    ) {
+
+      messageElement.textContent =
+        "No unused hint is available.";
+
+      return;
+
+    }
 
 
     score =
@@ -1662,6 +1817,7 @@ redoButton.addEventListener(
 
     updateGameDisplay();
 
+
     wordInput.focus();
 
   }
@@ -1669,8 +1825,14 @@ redoButton.addEventListener(
 
 
 /* =========================================================
-   KEYBOARD
+   SUBMIT BUTTON / ENTER
 ========================================================= */
+
+submitButton.addEventListener(
+  "click",
+  submitWord
+);
+
 
 wordInput.addEventListener(
   "keydown",
@@ -1688,12 +1850,6 @@ wordInput.addEventListener(
 );
 
 
-submitButton.addEventListener(
-  "click",
-  submitWord
-);
-
-
 /* =========================================================
    COUNTDOWN
 ========================================================= */
@@ -1705,19 +1861,13 @@ function updateCountdown() {
 
 
   const tomorrow =
-    new Date(now);
-
-
-  tomorrow.setDate(
-    now.getDate() + 1
-  );
-
-  tomorrow.setHours(
-    0,
-    0,
-    0,
-    0
-  );
+    new Date(
+      Date.UTC(
+        now.getUTCFullYear(),
+        now.getUTCMonth(),
+        now.getUTCDate() + 1
+      )
+    );
 
 
   const remaining =
@@ -1725,8 +1875,11 @@ function updateCountdown() {
 
 
   const totalSeconds =
-    Math.floor(
-      remaining / 1000
+    Math.max(
+      0,
+      Math.floor(
+        remaining / 1000
+      )
     );
 
 
@@ -1855,7 +2008,69 @@ switchAuthButton.addEventListener(
 
     }
 
+
     updateAuthModal();
+
+  }
+);
+
+
+/* =========================================================
+   FORGOT PASSWORD
+========================================================= */
+
+forgotPasswordButton.addEventListener(
+  "click",
+  async () => {
+
+    const email =
+      emailInput.value.trim();
+
+
+    if (
+      !email
+    ) {
+
+      authMessage.textContent =
+        "Enter your email first.";
+
+      return;
+
+    }
+
+
+    authMessage.textContent =
+      "Sending password reset email...";
+
+
+    const {
+      error
+    } =
+      await supabaseClient.auth.resetPasswordForEmail(
+        email,
+        {
+          redirectTo:
+            window.location.origin +
+            window.location.pathname
+        }
+      );
+
+
+    if (
+      error
+    ) {
+
+      authMessage.textContent =
+        "Could not send reset email: " +
+        error.message;
+
+      return;
+
+    }
+
+
+    authMessage.textContent =
+      "Password reset email sent! Check your email.";
 
   }
 );
@@ -1893,6 +2108,10 @@ authSubmitButton.addEventListener(
       "Loading...";
 
 
+    /* -------------------------
+       SIGN IN
+    ------------------------- */
+
     if (
       authMode ===
       "signin"
@@ -1909,7 +2128,9 @@ authSubmitButton.addEventListener(
         );
 
 
-      if (error) {
+      if (
+        error
+      ) {
 
         authMessage.textContent =
           error.message;
@@ -1917,10 +2138,6 @@ authSubmitButton.addEventListener(
         return;
 
       }
-
-
-      authMessage.textContent =
-        "Signed in!";
 
 
       accountModal.style.display =
@@ -1929,103 +2146,160 @@ authSubmitButton.addEventListener(
 
       await checkLogin();
 
+      return;
 
-    } else {
-
-      const username =
-        usernameInput.value.trim();
+    }
 
 
-      if (
-        username.length < 3 ||
-        username.length > 20
-      ) {
+    /* -------------------------
+       SIGN UP
+    ------------------------- */
 
-        authMessage.textContent =
-          "Username must be 3-20 characters.";
-
-        return;
-
-      }
+    const username =
+      usernameInput.value.trim();
 
 
-      if (
-        !/^[a-zA-Z0-9_]+$/.test(
+    if (
+      username.length < 3 ||
+      username.length > 20
+    ) {
+
+      authMessage.textContent =
+        "Username must be 3-20 characters.";
+
+      return;
+
+    }
+
+
+    if (
+      !/^[a-zA-Z0-9_]+$/.test(
+        username
+      )
+    ) {
+
+      authMessage.textContent =
+        "Use only letters, numbers, and underscores.";
+
+      return;
+
+    }
+
+
+    /*
+      Check whether username is already
+      being used.
+    */
+
+    const {
+      data: existingUsername,
+      error: usernameCheckError
+    } =
+      await supabaseClient
+        .from("profiles")
+        .select("id")
+        .eq(
+          "username",
           username
         )
-      ) {
-
-        authMessage.textContent =
-          "Use only letters, numbers, and underscores.";
-
-        return;
-
-      }
+        .maybeSingle();
 
 
-      const {
-        data,
-        error
-      } =
-        await supabaseClient.auth.signUp(
-          {
-            email,
-            password,
+    if (
+      usernameCheckError
+    ) {
 
-            options: {
-              emailRedirectTo:
-                window.location.origin +
-                window.location.pathname
-            }
+      authMessage.textContent =
+        "Could not check username: " +
+        usernameCheckError.message;
 
+      return;
+
+    }
+
+
+    if (
+      existingUsername
+    ) {
+
+      authMessage.textContent =
+        "That username is already taken.";
+
+      return;
+
+    }
+
+
+    /*
+      Save username temporarily so
+      it survives email confirmation.
+    */
+
+    localStorage.setItem(
+      "pendingUsername",
+      username
+    );
+
+
+    const {
+      data,
+      error
+    } =
+      await supabaseClient.auth.signUp(
+        {
+          email,
+          password,
+
+          options: {
+            emailRedirectTo:
+              window.location.origin +
+              window.location.pathname
           }
-        );
 
-
-      if (error) {
-
-        authMessage.textContent =
-          error.message;
-
-        return;
-
-      }
-
-
-      /*
-        Save the username temporarily
-        until the email is confirmed.
-      */
-
-      localStorage.setItem(
-        "pendingUsername",
-        username
+        }
       );
 
 
-      /*
-        Supabase may require email
-        confirmation before the user
-        can actually sign in.
-      */
+    if (
+      error
+    ) {
 
-      if (
-        data.session
-      ) {
+      authMessage.textContent =
+        error.message;
 
+      return;
+
+    }
+
+
+    /*
+      If email confirmation is disabled,
+      there will already be a session.
+    */
+
+    if (
+      data.session
+    ) {
+
+      const created =
         await createProfile(
           username
         );
 
+
+      if (
+        created
+      ) {
+
         accountModal.style.display =
           "none";
 
-      } else {
-
-        authMessage.textContent =
-          "Account created! Check your email to confirm your account.";
-
       }
+
+    } else {
+
+      authMessage.textContent =
+        "Account created! Check your email to confirm your account.";
 
     }
 
@@ -2051,7 +2325,7 @@ async function createProfile(
     !userData.user
   ) {
 
-    return;
+    return false;
 
   }
 
@@ -2084,20 +2358,18 @@ async function createProfile(
       "23505"
     ) {
 
-      alert(
-        "That username is already taken."
-      );
+      authMessage.textContent =
+        "That username is already taken.";
 
     } else {
 
-      alert(
+      authMessage.textContent =
         "Could not create profile: " +
-        error.message
-      );
+        error.message;
 
     }
 
-    return;
+    return false;
 
   }
 
@@ -2118,6 +2390,9 @@ async function createProfile(
 
   await loadLeaderboard();
 
+
+  return true;
+
 }
 
 
@@ -2136,6 +2411,12 @@ async function checkLogin() {
   if (
     !data.user
   ) {
+
+    accountButton.textContent =
+      "Make Account / Sign In";
+
+    usernameDisplay.textContent =
+      "";
 
     return;
 
@@ -2173,10 +2454,8 @@ async function checkLogin() {
 
 
   /*
-    If this is a newly confirmed
-    account, create the profile
-    using the username saved during
-    signup.
+    If this is a newly confirmed account,
+    retrieve the username saved during signup.
   */
 
   const pendingUsername =
@@ -2229,7 +2508,7 @@ async function saveScore() {
         "id",
         userData.user.id
       )
-      .single();
+      .maybeSingle();
 
 
   if (
@@ -2400,17 +2679,8 @@ async function loadLeaderboard() {
 
 
 /* =========================================================
-   INITIALIZE
+   AUTH STATE CHANGES
 ========================================================= */
-
-updateGameDisplay();
-
-updateAuthModal();
-
-checkLogin();
-
-loadLeaderboard();
-
 
 supabaseClient.auth.onAuthStateChange(
   async () => {
@@ -2421,6 +2691,19 @@ supabaseClient.auth.onAuthStateChange(
 
   }
 );
+
+
+/* =========================================================
+   START
+========================================================= */
+
+updateGameDisplay();
+
+updateAuthModal();
+
+checkLogin();
+
+loadLeaderboard();
 
 </script>
 
