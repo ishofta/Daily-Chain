@@ -9,7 +9,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-
 * {
   box-sizing: border-box;
 }
@@ -271,7 +270,6 @@ button:disabled {
     opacity: 0;
   }
 }
-
 </style>
 </head>
 
@@ -297,9 +295,7 @@ button:disabled {
 
   <div class="card">
 
-    <div>
-      Start
-    </div>
+    <div>Start</div>
 
     <div
       class="word"
@@ -310,9 +306,7 @@ button:disabled {
       ↓
     </div>
 
-    <div>
-      Target
-    </div>
+    <div>Target</div>
 
     <div
       class="word target"
@@ -427,6 +421,7 @@ button:disabled {
 
 </div>
 
+
 <!-- ACCOUNT MODAL -->
 
 <div
@@ -494,6 +489,7 @@ button:disabled {
 
     </div>
 
+
     <div
       id="resetPasswordContainer"
       class="hidden reset-box">
@@ -528,6 +524,7 @@ button:disabled {
   </div>
 
 </div>
+
 
 <script>
 
@@ -619,16 +616,24 @@ const signupButton =
   document.getElementById("signupButton");
 
 const forgotPasswordButton =
-  document.getElementById("forgotPasswordButton");
+  document.getElementById(
+    "forgotPasswordButton"
+  );
 
 const closeAccountButton =
-  document.getElementById("closeAccountButton");
+  document.getElementById(
+    "closeAccountButton"
+  );
 
 const authMessage =
-  document.getElementById("authMessage");
+  document.getElementById(
+    "authMessage"
+  );
 
 const normalAuth =
-  document.getElementById("normalAuth");
+  document.getElementById(
+    "normalAuth"
+  );
 
 const resetPasswordContainer =
   document.getElementById(
@@ -636,7 +641,9 @@ const resetPasswordContainer =
   );
 
 const authTitle =
-  document.getElementById("authTitle");
+  document.getElementById(
+    "authTitle"
+  );
 
 const authDescription =
   document.getElementById(
@@ -702,15 +709,18 @@ const wordConnections = {
   ],
 
   bus: [
-    "stop","driver","station","route","ride"
+    "stop","driver","station",
+    "route","ride"
   ],
 
   stop: [
-    "sign","light","watch","button","gap"
+    "sign","light","watch",
+    "button","gap"
   ],
 
   sign: [
-    "post","language","board","off","up"
+    "post","language","board",
+    "off","up"
   ],
 
   book: [
@@ -728,7 +738,8 @@ const wordConnections = {
   ],
 
   plant: [
-    "food","pot","life","stand","house"
+    "food","pot","life",
+    "stand","house"
   ],
 
   food: [
@@ -747,7 +758,8 @@ const wordConnections = {
   ],
 
   chair: [
-    "lift","man","back","leg","wheel"
+    "lift","man","back",
+    "leg","wheel"
   ],
 
   wheel: [
@@ -977,15 +989,10 @@ const wordConnections = {
 ========================= */
 
 let score = 0;
-
 let currentWord = "";
-
 let chain = [];
-
 let gameWon = false;
-
 let impossible = false;
-
 let challenge;
 
 
@@ -995,8 +1002,7 @@ let challenge;
 
 function getDayKey() {
 
-  const now =
-    new Date();
+  const now = new Date();
 
   return (
     now.getUTCFullYear() +
@@ -1005,6 +1011,7 @@ function getDayKey() {
     "-" +
     now.getUTCDate()
   );
+
 }
 
 
@@ -1015,19 +1022,16 @@ function seededRandom(seed) {
 
   return function () {
 
-    value +=
-      0x6D2B79F5;
+    value += 0x6D2B79F5;
 
     let t = value;
 
-    t =
-      Math.imul(
-        t ^ (t >>> 15),
-        t | 1
-      );
+    t = Math.imul(
+      t ^ (t >>> 15),
+      t | 1
+    );
 
-    t ^=
-      t +
+    t ^= t +
       Math.imul(
         t ^ (t >>> 7),
         t | 61
@@ -1057,8 +1061,7 @@ function getDaySeed() {
     i++
   ) {
 
-    hash ^=
-      key.charCodeAt(i);
+    hash ^= key.charCodeAt(i);
 
     hash =
       Math.imul(
@@ -1106,11 +1109,8 @@ function makeDailyChallenge() {
         )
       ];
 
-    let current =
-      start;
-
-    let path =
-      [start];
+    let current = start;
+    let path = [start];
 
     const desiredLength =
       5 +
@@ -1148,9 +1148,8 @@ function makeDailyChallenge() {
         ];
 
       path.push(next);
+      current = next;
 
-      current =
-        next;
     }
 
     if (
@@ -1163,8 +1162,7 @@ function makeDailyChallenge() {
       path[path.length - 1];
 
     const directConnections =
-      wordConnections[start] ||
-      [];
+      wordConnections[start] || [];
 
     if (
       directConnections.includes(
@@ -1218,9 +1216,7 @@ function findPathTo(
       queue.shift();
 
     const last =
-      path[
-        path.length - 1
-      ];
+      path[path.length - 1];
 
     if (
       last === target
@@ -1259,7 +1255,7 @@ function findPathTo(
 
 
 /* =========================
-   DISPLAY
+   GAME DISPLAY
 ========================= */
 
 function updateGameDisplay() {
@@ -1344,6 +1340,7 @@ function updateEfficiency() {
       "Efficiency: —";
 
     return;
+
   }
 
   const idealMoves =
@@ -1426,13 +1423,10 @@ async function submitWord() {
     return;
   }
 
-  wordInput.value =
-    "";
+  wordInput.value = "";
 
   if (
-    chain.includes(
-      nextWord
-    )
+    chain.includes(nextWord)
   ) {
 
     messageElement.textContent =
@@ -1457,9 +1451,7 @@ async function submitWord() {
     currentWord =
       nextWord;
 
-    chain.push(
-      nextWord
-    );
+    chain.push(nextWord);
 
     score += 10;
 
@@ -1500,8 +1492,7 @@ async function submitWord() {
           challenge.target
         );
 
-      let efficiencyBonus =
-        0;
+      let efficiencyBonus = 0;
 
       if (bestPath) {
 
@@ -1527,9 +1518,7 @@ async function submitWord() {
       }
 
       score += 50;
-
-      score +=
-        efficiencyBonus;
+      score += efficiencyBonus;
 
       messageElement.textContent =
         `🎉 You reached the target! +50 +${efficiencyBonus} efficiency bonus`;
@@ -1548,6 +1537,36 @@ async function submitWord() {
     `"${nextWord}" doesn't work after "${currentWord}". Try again.`;
 
 }
+
+
+/* =========================
+   SUBMIT BUTTON
+========================= */
+
+submitButton.addEventListener(
+  "click",
+  submitWord
+);
+
+
+/* =========================
+   ENTER KEY
+========================= */
+
+wordInput.addEventListener(
+  "keydown",
+  event => {
+
+    if (
+      event.key === "Enter"
+    ) {
+
+      submitWord();
+
+    }
+
+  }
+);
 
 
 /* =========================
@@ -1651,9 +1670,7 @@ wordsButton.addEventListener(
 
     wordListElement.innerHTML =
       `Words after <b>${currentWord}</b>:<br><br>` +
-      words.join(
-        " • "
-      );
+      words.join(" • ");
 
     messageElement.textContent =
       "📖 Words revealed. -5";
@@ -1692,8 +1709,7 @@ redoButton.addEventListener(
         score - 10
       );
 
-    impossible =
-      false;
+    impossible = false;
 
     messageElement.textContent =
       "↩️ Redid your last move. -10";
@@ -1707,31 +1723,6 @@ redoButton.addEventListener(
     wordInput.focus();
 
   }
-);
-
-
-/* =========================
-   ENTER KEY
-========================= */
-
-wordInput.addEventListener(
-  "keydown",
-  event => {
-
-    if (
-      event.key === "Enter"
-    ) {
-
-      submitWord();
-
-    }
-
-  }
-);
-
-submitButton.addEventListener(
-  "click",
-  submitWord
 );
 
 
@@ -1779,20 +1770,11 @@ function updateCountdown() {
 
   countdownElement.textContent =
     "Next challenge: " +
-    String(hours).padStart(
-      2,
-      "0"
-    ) +
+    String(hours).padStart(2, "0") +
     ":" +
-    String(minutes).padStart(
-      2,
-      "0"
-    ) +
+    String(minutes).padStart(2, "0") +
     ":" +
-    String(seconds).padStart(
-      2,
-      "0"
-    );
+    String(seconds).padStart(2, "0");
 
 }
 
@@ -1810,8 +1792,7 @@ setInterval(
 
 function launchConfetti() {
 
-  const pieces =
-    100;
+  const pieces = 100;
 
   const colors = [
     "#ff3b30",
@@ -1837,8 +1818,7 @@ function launchConfetti() {
       "confetti";
 
     confetti.style.left =
-      Math.random() *
-      100 +
+      Math.random() * 100 +
       "vw";
 
     confetti.style.backgroundColor =
@@ -1850,8 +1830,7 @@ function launchConfetti() {
       ];
 
     confetti.style.animationDelay =
-      Math.random() *
-      0.8 +
+      Math.random() * 0.8 +
       "s";
 
     confetti.style.transform =
@@ -1881,39 +1860,90 @@ async function loadLeaderboard(
   period = "today"
 ) {
 
+  // Get scores separately.
+  // This avoids needing a Supabase
+  // relationship between the tables.
+
   const {
-    data,
-    error
+    data: scores,
+    error: scoreError
   } =
     await supabaseClient
       .from("score_history")
-      .select(`
-        user_id,
-        score,
-        played_at,
-        profiles(username)
-      `);
+      .select(
+        "user_id, score, played_at"
+      );
 
-  if (error) {
+  if (scoreError) {
 
     leaderboardElement.textContent =
       "Could not load leaderboard: " +
-      error.message;
+      scoreError.message;
 
     console.error(
-      "Leaderboard error:",
-      error
+      "Leaderboard score error:",
+      scoreError
     );
 
     return;
 
   }
 
+
+  // Get usernames separately.
+
+  const {
+    data: profiles,
+    error: profileError
+  } =
+    await supabaseClient
+      .from("profiles")
+      .select(
+        "id, username"
+      );
+
+  if (profileError) {
+
+    leaderboardElement.textContent =
+      "Could not load usernames: " +
+      profileError.message;
+
+    console.error(
+      "Leaderboard profile error:",
+      profileError
+    );
+
+    return;
+
+  }
+
+
+  // Make an ID -> username lookup.
+
+  const usernameMap = {};
+
+  profiles.forEach(
+    profile => {
+
+      usernameMap[
+        profile.id
+      ] =
+        profile.username;
+
+    }
+  );
+
+
+  // Work out the beginning of
+  // the selected period.
+
   const now =
     new Date();
 
-  let startTime =
-    null;
+  let startTime = null;
+
+
+  // TODAY
 
   if (
     period === "today"
@@ -1929,6 +1959,10 @@ async function loadLeaderboard(
       );
 
   }
+
+
+  // THIS WEEK
+  // Sunday is the first day.
 
   else if (
     period === "week"
@@ -1953,6 +1987,9 @@ async function loadLeaderboard(
 
   }
 
+
+  // THIS MONTH
+
   else if (
     period === "month"
   ) {
@@ -1968,9 +2005,12 @@ async function loadLeaderboard(
 
   }
 
+
+  // Add up scores.
+
   const totals = {};
 
-  data.forEach(
+  scores.forEach(
     row => {
 
       const playedAt =
@@ -1980,29 +2020,24 @@ async function loadLeaderboard(
 
       if (
         startTime &&
-        playedAt <
-        startTime
+        playedAt < startTime
       ) {
 
         return;
 
       }
 
-      const username =
-        row.profiles?.username ||
-        "Unknown";
-
       if (
-        !totals[
-          row.user_id
-        ]
+        !totals[row.user_id]
       ) {
 
-        totals[
-          row.user_id
-        ] = {
+        totals[row.user_id] = {
           username:
-            username,
+            usernameMap[
+              row.user_id
+            ] ||
+            "Unknown",
+
           score: 0
         };
 
@@ -2010,11 +2045,13 @@ async function loadLeaderboard(
 
       totals[
         row.user_id
-      ].score +=
-        row.score;
+      ].score += row.score;
 
     }
   );
+
+
+  // Sort highest total first.
 
   const leaderboard =
     Object.values(
@@ -2025,10 +2062,8 @@ async function loadLeaderboard(
           b.score -
           a.score
       )
-      .slice(
-        0,
-        10
-      );
+      .slice(0, 10);
+
 
   if (
     leaderboard.length === 0
@@ -2040,6 +2075,9 @@ async function loadLeaderboard(
     return;
 
   }
+
+
+  // Display leaderboard.
 
   leaderboardElement.innerHTML =
     "";
@@ -2086,10 +2124,13 @@ leaderboardTabs.forEach(
       () => {
 
         leaderboardTabs.forEach(
-          tab =>
+          tab => {
+
             tab.classList.remove(
               "active"
-            )
+            );
+
+          }
         );
 
         button.classList.add(
@@ -2124,6 +2165,9 @@ async function saveScore() {
     return;
   }
 
+  // Every completed game gets
+  // its own score-history row.
+
   const {
     error
   } =
@@ -2156,7 +2200,7 @@ async function saveScore() {
 
 
 /* =========================
-   PROFILE
+   CREATE PROFILE
 ========================= */
 
 async function createProfile(
@@ -2200,9 +2244,12 @@ async function createProfile(
     await supabaseClient
       .from("profiles")
       .insert({
-        id: user.id,
+        id:
+          user.id,
+
         username:
           pendingUsername,
+
         best_score: 0
       });
 
@@ -2267,9 +2314,7 @@ async function checkLogin() {
     accountButton.textContent =
       profile.username;
 
-  }
-
-  else {
+  } else {
 
     accountButton.textContent =
       "Account";
@@ -2280,7 +2325,7 @@ async function checkLogin() {
 
 
 /* =========================
-   ACCOUNT MODAL
+   ACCOUNT BUTTON
 ========================= */
 
 accountButton.addEventListener(
@@ -2413,8 +2458,10 @@ loginButton.addEventListener(
 
     setTimeout(
       () => {
+
         accountModal.style.display =
           "none";
+
       },
       500
     );
@@ -2579,15 +2626,15 @@ signupButton.addEventListener(
 
       setTimeout(
         () => {
+
           accountModal.style.display =
             "none";
+
         },
         800
       );
 
-    }
-
-    else {
+    } else {
 
       authMessage.textContent =
         "Account created! Check your email to confirm it.";
